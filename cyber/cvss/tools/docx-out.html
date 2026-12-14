@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>docx build helper</title></head>
+<body><pre id="b64"></pre>
+<script src="../assets/data.js"></script>
+<script src="../assets/docx.js"></script>
+<script>
+  const g = GROUPS.find((x) => x.n === Number(new URLSearchParams(location.search).get("g")));
+  document.getElementById("b64").textContent = g ? "DOCX:" + DOCX.base64(DOCX.build(g)) + ":END" : "no group";
+</script>
+</body></html>

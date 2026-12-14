@@ -3,37 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group fact sheet · Patch or Panic?</title>
+<title>Group report · Patch or Panic?</title>
 <style>
   @page { size: A4; margin: 14mm 15mm; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: #16181d; font-size: 10pt; line-height: 1.45; background: #fff; }
+  body { margin: 0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #16181d; font-size: 10pt; line-height: 1.4; background: #fff; }
   .page { max-width: 180mm; margin: 0 auto; }
-  .page + .page { break-before: page; }
-  @media screen { body { background: #e9eaed; padding: 16px 0; } .page { background: #fff; padding: 14mm 15mm; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.15); max-width: 210mm; } }
-  .mast { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #16181d; padding-bottom: 6px; margin-bottom: 10px; }
-  .mast .kick { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #c8102e; font-weight: 700; }
-  .mast h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.15; }
-  .mast .gno { font-family: Consolas, ui-monospace, monospace; font-size: 28pt; font-weight: 700; color: #c8102e; line-height: 1; }
-  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 5px; color: #16181d; }
-  .grid { display: grid; grid-template-columns: 32mm 1fr; gap: 3px 10px; }
-  .grid dt { font-weight: 700; color: #5b6270; }
-  .grid dd { margin: 0; }
-  .chips span { display: inline-block; border: 1px solid #16181d; border-radius: 3px; padding: 0 5px; margin: 0 3px 3px 0; font-family: Consolas, ui-monospace, monospace; font-size: 8.8pt; }
-  .note { border-left: 3px solid #c8102e; padding: 4px 8px; background: #faf6f6; margin: 6px 0; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { border: 1px solid #b9bdc6; padding: 4px 6px; text-align: left; vertical-align: top; }
-  th { background: #eef0f3; font-size: 9pt; }
-  .vuln td.id { font-family: Consolas, ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
-  .fill { height: 7mm; }
-  .fill2 { height: 11mm; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .small { font-size: 8.6pt; color: #5b6270; }
-  ul, ol { margin: 4px 0; padding-left: 16px; }
-  li { margin: 2px 0; }
-  .tok { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
-  .red { background: #c8102e; } .orange { background: #d96a00; } .blue { background: #1f5fbf; }
-  .foot { margin-top: 10px; font-size: 8pt; color: #5b6270; border-top: 1px solid #d6d9df; padding-top: 4px; display: flex; justify-content: space-between; }
+  .page + .page { break-before: page; page-break-before: always; }
+  @media screen { body.screen { background: #e9eaed; padding: 16px 0; } body.screen .page { background: #fff; padding: 14mm 15mm; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.15); max-width: 210mm; } }
+  p { margin: 0 0 5pt; }
+  .kick { font-size: 8pt; text-transform: uppercase; color: #c8102e; font-weight: bold; margin: 0; }
+  h1 { margin: 0 0 6pt; font-size: 19pt; line-height: 1.15; border-bottom: 2.5pt solid #16181d; padding-bottom: 4pt; }
+  h1 .g { color: #c8102e; }
+  h2 { font-size: 11pt; text-transform: uppercase; margin: 12pt 0 4pt; }
+  h3 { font-size: 10.5pt; margin: 8pt 0 3pt; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 0.75pt solid #9aa0ab; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #e9ebef; font-size: 9pt; }
+  table.plain td { border: none; padding: 2pt 6pt 2pt 0; }
+  td.k { font-weight: bold; color: #4a505c; width: 33mm; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  .note { border-left: 3pt solid #c8102e; padding: 3pt 7pt; background: #f8f3f3; margin: 6pt 0; }
+  .rule { border: 1pt solid #16181d; padding: 5pt 8pt; margin: 6pt 0; }
+  .small { font-size: 8.5pt; color: #4a505c; }
+  .fill { height: 8mm; }
+  .fill-lg { height: 16mm; }
+  .box { height: 52mm; }
+  .shot { height: 62mm; vertical-align: middle; text-align: center; color: #8a909c; font-size: 9pt; }
+  ul, ol { margin: 2pt 0 5pt; padding-left: 15pt; }
+  li { margin: 1pt 0; }
+  .grp { color: #4a505c; font-size: 8.5pt; background: #f4f5f7; font-weight: bold; }
+  .foot { margin-top: 8pt; font-size: 8pt; color: #6b717d; border-top: 0.75pt solid #d6d9df; padding-top: 3pt; }
   .err { padding: 40px; font-size: 14pt; }
 </style>
 </head>
@@ -45,54 +44,142 @@
   const p = new URLSearchParams(location.search);
   const g = GROUPS.find((x) => x.n === Number(p.get("g")));
   const out = document.getElementById("out");
+  if (!p.has("print")) document.body.classList.add("screen");
   if (!g) { out.innerHTML = '<div class="err">Unknown group. Use <code>sheet.html?g=1</code> … <code>?g=8</code>.</div>'; return; }
   document.title = `Group ${g.n} · ${g.name} · Patch or Panic?`;
-  const foot = (pg) => `<div class="foot"><span>Patch or Panic? · CVSS v4.0 crisis simulation</span><span>Group ${g.n} · page ${pg} of 2</span></div>`;
-  const mast = (sub) => `<div class="mast"><div><div class="kick">${sub}</div><h1>${esc(g.name)}</h1></div><div class="gno">G${g.n}</div></div>`;
 
-  const vulnRows = g.vulns.map(([id, t, d]) => `
-    <tr class="vuln"><td class="id">${id}</td><td><b>${esc(t)}</b><br>${esc(d)}</td></tr>
-    <tr><td colspan="2"><span class="small">CVSS v4.0 vector</span><div class="fill"></div>
-      <div class="two"><div><span class="small">Base score / severity</span><div class="fill"></div></div><div><span class="small">Contextualized score (E, CR / IR / AR)</span><div class="fill"></div></div></div></td></tr>`).join("");
+  const head = (kick) => `<p class="kick">${kick}</p><h1><span class="g">G${g.n}</span> &nbsp;${esc(g.name)}</h1>`;
+  const foot = (t) => `<p class="foot">Patch or Panic? · Group ${g.n} · ${t}</p>`;
+  const blankRows = (n, cols) => Array.from({ length: n }, () => `<tr>${cols.map((c) => `<td class="${c}"></td>`).join("")}</tr>`).join("");
 
-  const page1 = `<section class="page">
-    ${mast("Patch or Panic? · Group fact sheet")}
-    <dl class="grid">
-      <dt>Business function</dt><dd>${esc(g.fn)}</dd>
-      <dt>Important assets</dt><dd>${esc(g.assets)}</dd>
-      <dt>Technology stack</dt><dd class="chips">${g.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</dd>
-      <dt>Deployment</dt><dd>${esc(g.deploy)}</dd>
-      <dt>Business context</dt><dd>${esc(g.context)}</dd>
-    </dl>
-    ${g.inventory ? `<div class="note"><b>Additional inventory information.</b> ${esc(g.inventory)}</div>` : ""}
-    <h2>Starting vulnerabilities</h2>
-    <table>${vulnRows}</table>
+  /* ---------- page 1: fact sheet ---------- */
+  const page1 = `<div class="page">
+    ${head("Patch or Panic? · Group fact sheet")}
+    <table class="plain">
+      <tr><td class="k">Business function</td><td>${esc(g.fn)}</td></tr>
+      <tr><td class="k">Important assets</td><td>${esc(g.assets)}</td></tr>
+      <tr><td class="k">Technology stack</td><td class="mono">${g.stack.map(esc).join(" · ")}</td></tr>
+      <tr><td class="k">Deployment</td><td>${esc(g.deploy)}</td></tr>
+      <tr><td class="k">Business context</td><td>${esc(g.context)}</td></tr>
+    </table>
+    ${g.inventory ? `<p class="note"><b>Additional inventory information.</b> ${esc(g.inventory)}</p>` : ""}
+    <h2>Starting vulnerabilities (2)</h2>
+    <table>
+      <tr><th style="width:17mm">ID</th><th>Vulnerability</th></tr>
+      ${g.vulns.map(([id, t, d]) => `<tr><td class="mono"><b>${id}</b></td><td><b>${esc(t)}</b><br>${esc(d)}</td></tr>`).join("")}
+    </table>
     <h2>General assumptions</h2>
     <ul>${ASSUMPTIONS.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
-    <p class="small">Calculator: ${CALC_URL} · Technology versions are intentionally outdated for this simulation.</p>
-    ${foot(1)}
-  </section>`;
-
-  const advisoryRows = NEWS.map((n) => `<tr><td><b>#${n.n}</b></td><td style="width:22mm">Yes / No</td><td class="fill2"></td></tr>`).join("");
-  const stages = ["Initial assessment", "After News #1", "After News #2", "After News #3", "After News #4", "Final plan"];
-  const planRows = stages.map((s) => `<tr><td>${s}</td><td class="fill"></td><td></td><td></td></tr>`).join("");
-
-  const page2 = `<section class="page">
-    ${mast("Team worksheet")}
     <h2>Patch tokens</h2>
-    <table><tbody>${TOKENS.map(([c, n, m]) => `<tr><td style="width:42mm"><span class="tok ${c}"></span><b>${n}</b></td><td>${esc(m)}</td></tr>`).join("")}</tbody></table>
+    <table>${TOKENS.map(([, n, m]) => `<tr><td style="width:38mm"><b>${n}</b></td><td>${esc(m)}</td></tr>`).join("")}</table>
     <h2>After every breaking news</h2>
     <ol>${QUESTIONS.map(([s, q]) => `<li><b>${s}:</b> ${esc(q)}</li>`).join("")}</ol>
-    <p class="small">Not affected? Record only the reason; no CVSS score needed for that CVE. Score Base metrics, Exploit Maturity (E), and CR / IR / AR.</p>
-    <h2>Advisory log</h2>
-    <table><thead><tr><th style="width:12mm">News</th><th>Affected?</th><th>Technical reason (component, version, OS, configuration, deployment)</th></tr></thead><tbody>${advisoryRows}</tbody></table>
-    <h2>Token plan</h2>
-    <table><thead><tr><th style="width:38mm">Stage</th><th><span class="tok red"></span>Emergency (today)</th><th><span class="tok orange"></span>Urgent (24 h)</th><th><span class="tok blue"></span>Scheduled (7 days)</th></tr></thead><tbody>${planRows}</tbody></table>
-    <p class="small">Be ready to explain every significant priority change. You are graded on the quality of your decisions, not on how high your scores are.</p>
-    ${foot(2)}
-  </section>`;
+    ${foot("Fact sheet")}
+  </div>`;
 
-  out.innerHTML = page1 + page2;
+  /* ---------- page 2: team, rules, advisory log, token plan ---------- */
+  const page2 = `<div class="page">
+    ${head("Group report · one report per group")}
+    <table>
+      <tr><td class="k" style="width:33mm">Group name</td><td class="fill"></td></tr>
+    </table>
+    <h3>Members</h3>
+    <table>
+      <tr><th style="width:10mm">No</th><th>Full name</th><th style="width:45mm">NIM</th></tr>
+      ${[1, 2, 3, 4, 5, 6].map((i) => `<tr><td>${i}</td><td class="fill"></td><td></td></tr>`).join("")}
+    </table>
+    <div class="rule">
+      <b>Scoring rules</b>
+      <ol>
+        <li>Score every vulnerability yourselves in the NIST CVSS v4.0 Calculator (${CALC_URL}) by clicking each metric.</li>
+        <li>Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.</li>
+        <li>Give a one-line reason for every metric value you select.</li>
+        <li>Take 2 screenshots per vulnerability: <b>(1)</b> Base metrics only (CVSS-B); <b>(2)</b> after also setting E, CR, IR and AR (CVSS-BTE).</li>
+        <li>Each screenshot must show the selected metrics, the score and the vector string. Use extra screenshots if they do not fit on one screen.</li>
+        <li>The metric table, vector string and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.</li>
+      </ol>
+    </div>
+    <h2>1. Advisory log</h2>
+    <p class="small">For each announcement: Yes or No, plus the technical reason (component, version, operating system, configuration, deployment).</p>
+    <table>
+      <tr><th style="width:15mm">News</th><th style="width:20mm">Affected?</th><th>Technical reason</th></tr>
+      ${NEWS.map((n) => `<tr><td><b>#${n.n}</b></td><td>Yes / No</td><td class="fill-lg"></td></tr>`).join("")}
+    </table>
+    <h2>2. Token plan</h2>
+    <p class="small">Write the vulnerability ID under each token at every stage.</p>
+    <table>
+      <tr><th style="width:34mm">Stage</th><th>Emergency (today)</th><th>Urgent (24 h)</th><th>Scheduled (7 days)</th></tr>
+      ${["Initial assessment", "After News #1", "After News #2", "After News #3", "After News #4", "Final plan"].map((s) => `<tr><td>${s}</td><td class="fill"></td><td></td><td></td></tr>`).join("")}
+    </table>
+    ${foot("Group report")}
+  </div>`;
+
+  /* ---------- vulnerability pages ---------- */
+  const METRICS = [
+    ["Base", [["AV", "Attack Vector"], ["AC", "Attack Complexity"], ["AT", "Attack Requirements"], ["PR", "Privileges Required"], ["UI", "User Interaction"], ["VC", "Vulnerable System Confidentiality"], ["VI", "Vulnerable System Integrity"], ["VA", "Vulnerable System Availability"], ["SC", "Subsequent System Confidentiality"], ["SI", "Subsequent System Integrity"], ["SA", "Subsequent System Availability"]]],
+    ["Threat", [["E", "Exploit Maturity"]]],
+    ["Environmental", [["CR", "Confidentiality Requirement"], ["IR", "Integrity Requirement"], ["AR", "Availability Requirement"]]],
+  ];
+  const vulnPage = (title, idCell, descCell, extra) => `<div class="page">
+    <p class="kick">3. Vulnerability assessment · Group ${g.n}</p>
+    <h1>${title}</h1>
+    <table>
+      <tr><td class="k" style="width:33mm">ID</td><td class="mono" style="width:35mm">${idCell}</td><td class="k" style="width:18mm">CVE</td><td>${extra.cve}</td></tr>
+      <tr><td class="k">Description</td><td colspan="3">${descCell}</td></tr>
+    </table>
+    <table style="margin-top:5pt">
+      <tr><th style="width:62mm">Metric</th><th style="width:22mm">Value</th><th>Reason (one line)</th></tr>
+      ${METRICS.map(([grp, ms]) => `<tr><td colspan="3" class="grp">${grp}</td></tr>` + ms.map(([a, n]) => `<tr><td><span class="mono"><b>${a}</b></span> ${n}</td><td></td><td></td></tr>`).join("")).join("")}
+    </table>
+    <table style="margin-top:5pt">
+      <tr><td class="k">CVSS-B score</td><td></td><td class="k">CVSS-BTE score</td><td></td></tr>
+      <tr><td class="k">Vector string (BTE)</td><td colspan="3" class="fill mono"></td></tr>
+      <tr><td class="k">Remediation</td><td colspan="3" class="fill-lg"></td></tr>
+      <tr><td class="k">Temporary mitigation</td><td colspan="3" class="fill"></td></tr>
+    </table>
+    ${foot(title)}
+  </div>
+  <div class="page">
+    <p class="kick">3. Vulnerability assessment · Group ${g.n}</p>
+    <h1>${title} · Screenshots</h1>
+    <p class="small">Full-width screenshots of the NIST calculator. Each must show the selected metrics, the score and the vector string. Add more screenshots below a box if needed.</p>
+    <table>
+      <tr><th>Screenshot 1 · Base metrics only (CVSS-B)</th></tr>
+      <tr style="height:100mm"><td class="shot" style="height:100mm">Paste screenshot here</td></tr>
+    </table>
+    <table style="margin-top:8pt">
+      <tr><th>Screenshot 2 · Base + E, CR, IR, AR (CVSS-BTE)</th></tr>
+      <tr style="height:100mm"><td class="shot" style="height:100mm">Paste screenshot here</td></tr>
+    </table>
+    ${foot(title + " · Screenshots")}
+  </div>`;
+
+  const vulnPages = g.vulns.map(([id, t, d]) => vulnPage(`${id} · ${esc(t)}`, id, esc(d), { cve: "—" })).join("") +
+    ["A", "B"].map((x) => vulnPage(`Added vulnerability ${x}`, `G${g.n}-V${x === "A" ? 3 : 4}`,
+      `<span class="small">Fill in only if a breaking news announcement applies to your application. Otherwise write “Not used”. From News #____:</span><div class="fill"></div>`, { cve: "" })).join("");
+
+  /* ---------- final page ---------- */
+  const pageEnd = `<div class="page">
+    <p class="kick">Group report · Group ${g.n}</p>
+    <h1>4. Final remediation plan</h1>
+    <p class="small">Rank every applicable vulnerability from highest to lowest remediation priority. Exactly one Emergency and one Urgent; all others Scheduled.</p>
+    <table>
+      <tr><th style="width:12mm">Rank</th><th style="width:20mm">ID</th><th>Vulnerability</th><th style="width:17mm">CVSS-B</th><th style="width:19mm">CVSS-BTE</th><th style="width:27mm">Token</th></tr>
+      ${blankRows(4, ["fill", "", "", "", "", ""])}
+    </table>
+    <h3>Justification</h3>
+    <p class="small">Explain the order using: technical severity, active exploitation, operational deadlines, affected assets, and available temporary controls.</p>
+    <table><tr><td class="box"></td></tr></table>
+    <h2>5. Reflection</h2>
+    <p class="small">Which announcements changed your plan, and why? If your final order equals your initial order, explain why it stayed correct.</p>
+    <table><tr><td class="box"></td></tr></table>
+    ${foot("Final plan")}
+  </div>`;
+
+  let html = page1 + page2 + vulnPages + pageEnd;
+  // Word ignores CSS page breaks on <div>; give it explicit breaks.
+  if (p.has("docx")) html = html.replace(/<\/div>\s*<div class="page">/g, '</div><br clear="all" style="page-break-before:always"><div class="page">');
+  out.innerHTML = html;
 })();
 </script>
 </body>

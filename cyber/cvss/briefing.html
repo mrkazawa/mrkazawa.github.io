@@ -11,76 +11,89 @@
   <a class="brand" href="./">Patch <span>or</span> Panic?</a>
   <nav>
     <a href="briefing.html" aria-current="page">1 · Briefing</a>
-    <a href="sheets.html">2 · Fact sheets</a>
+    <a href="sheets.html">2 · Group report</a>
     <a href="live.html">3 · Live session</a>
   </nav>
 </div></header>
 
 <main class="wrap">
   <h1>Briefing</h1>
-  <p class="lede">You are the application security team for one of eight university information systems. A recent audit found vulnerabilities, the developers cannot fix everything at once, and new advisories will keep arriving.</p>
+  <p class="lede">Your group is the security team for one university application. It starts with 2 known vulnerabilities. During the session, 4 breaking news announcements arrive. Decide which vulnerabilities to fix first, and justify each decision with CVSS v4.0.</p>
 
-  <div class="callout">The challenge is not to obtain the highest CVSS score, but to make the best security decision with the information currently available.</div>
+  <div class="callout">You are graded on correct decisions, not on high scores.</div>
 
-  <h2>Your patch tokens</h2>
-  <p>Each team holds three tokens. Move them whenever breaking news arrives. Nothing is actually patched during the session: the tokens are your current remediation plan, finalized at the end.</p>
+  <h2>What your group does</h2>
+  <ol class="steps">
+    <li>Download your group report (<a href="sheets.html">part 2</a>). Page 1 is your fact sheet. The rest is the report you fill in.</li>
+    <li>Score your 2 starting vulnerabilities in the calculator. Place your 3 patch tokens.</li>
+    <li>After each breaking news, answer the 5 questions below and update your report.</li>
+    <li>At the end, fill in the final remediation plan and reflection.</li>
+    <li>Submit one report per group: the completed <b>.docx</b>, or a PDF exported from it.</li>
+  </ol>
+
+  <h2>Patch tokens</h2>
   <table id="tokens"><thead><tr><th>Token</th><th>Meaning</th></tr></thead><tbody></tbody></table>
+  <p class="muted">Tokens are your plan, not real patches. Move them whenever new information arrives.</p>
 
   <h2>After every breaking news</h2>
   <table id="questions"><thead><tr><th>Step</th><th>Question</th></tr></thead><tbody></tbody></table>
-  <p class="muted">If your application is not affected, record only the reason. You do not need to calculate a CVSS score for that CVE.</p>
+  <p class="muted">Not affected? Write the technical reason in the advisory log. Do not score that CVE.</p>
 
-  <h2>What to score</h2>
-  <p>Use the <a id="calc" target="_blank" rel="noopener">NIST CVSS v4.0 Calculator</a>. Focus on:</p>
-  <ul>
-    <li><b>Base metrics</b> — technical severity of the vulnerability.</li>
-    <li><b>Exploit Maturity (<code>E</code>)</b> — what threat intelligence says right now.</li>
-    <li><b>Security requirements (<code>CR</code>, <code>IR</code>, <code>AR</code>)</b> — how much confidentiality, integrity and availability matter for your application.</li>
-  </ul>
-  <p class="muted">Leave Modified Base and Supplemental metrics undefined unless you have evidence to justify them. A patch resolves a vulnerability; it does not change its original Base score to zero.</p>
+  <h2>Adding vulnerabilities</h2>
+  <p>If a breaking news announcement applies to your application, it becomes a new vulnerability. Record it in <b>Added vulnerability A</b> (and <b>B</b> if a second one applies), score it, and include it in your token plan. If none applies, write “Not used”.</p>
+
+  <h2>Scoring rules</h2>
+  <ol class="steps">
+    <li>Use the <a id="calc" target="_blank" rel="noopener">NIST CVSS v4.0 Calculator</a>. Click every metric yourselves.</li>
+    <li>Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.</li>
+    <li>Write a one-line reason for every metric value.</li>
+    <li>Set these metrics: all 11 <b>Base</b> metrics, <b>Exploit Maturity (E)</b>, and <b>CR, IR, AR</b>. Leave every other metric as <i>Not Defined</i>.</li>
+    <li>Take 2 screenshots per vulnerability:
+      <ul>
+        <li><b>Screenshot 1</b>: Base metrics only. The calculator shows <b>CVSS-B</b>.</li>
+        <li><b>Screenshot 2</b>: after also setting E, CR, IR and AR. The calculator shows <b>CVSS-BTE</b>.</li>
+      </ul>
+    </li>
+    <li>Each screenshot must show the selected metrics, the score and the vector string. Use extra screenshots if they do not fit on one screen.</li>
+    <li>Metric table, vector string and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.</li>
+  </ol>
+  <p class="muted">A patch fixes a vulnerability. It does not change its Base score to 0.</p>
 
   <h2>General assumptions</h2>
   <ul id="assumptions"></ul>
 
   <h2>Session flow (50 minutes)</h2>
   <table id="flow"><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody></tbody></table>
-  <p class="muted">Each breaking news stays on the projector for 3 minutes. Copy down the details you need while it is visible. The clock keeps running.</p>
+  <p class="muted">Each breaking news stays on screen for 3 minutes. Copy what you need while it is visible. The clock keeps running.</p>
 
-  <h2>Individual submission</h2>
-  <p>You work as a team, but each student submits a concise report:</p>
-  <ol class="steps">
-    <li><b>A. Application profile</b> — application, technology stack, deployment environment, important information assets.</li>
-    <li><b>B. Security advisory assessment</b> — which announcements affected your application and which did not, with a technical justification for each.</li>
-    <li><b>C. Final vulnerability assessment</b> — for every applicable vulnerability: description, CVE (if any), CVSS v4.0 Base score, final contextualized score, final vector string, recommended remediation. Include screenshots of your final calculator assessments.</li>
-    <li><b>D. Final remediation plan</b> — rank all applicable vulnerabilities; name what is fixed today, within 24 hours, and scheduled. Justify with technical severity, active exploitation, operational requirements, affected assets, and available controls.</li>
-    <li><b>E. Reflection</b> — how the breaking news changed your plan, or why the original plan remained appropriate.</li>
-  </ol>
-
-  <h3>Example remediation table</h3>
+  <h2>Group report contents</h2>
   <table>
-    <thead><tr><th>Priority</th><th>Vulnerability</th><th>Base CVSS</th><th>Final CVSS</th><th>Remediation</th><th>Deadline</th></tr></thead>
+    <thead><tr><th>Section</th><th>What to write</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Dependency CVE</td><td>…</td><td>…</td><td>Upgrade the dependency and verify the feature still works</td><td>Today</td></tr>
-      <tr><td>2</td><td>Access control flaw</td><td>…</td><td>…</td><td>Correct server-side access control</td><td>Within 24 hours</td></tr>
-      <tr><td>3</td><td>Integrity flaw</td><td>…</td><td>…</td><td>Enforce resource ownership validation; temporary mitigation now</td><td>Within 7 days</td></tr>
+      <tr><td>Cover</td><td>Group name; full name and NIM of every member.</td></tr>
+      <tr><td>1. Advisory log</td><td>For each of the 4 announcements: affected Yes/No and the technical reason.</td></tr>
+      <tr><td>2. Token plan</td><td>Vulnerability ID under each token at every stage.</td></tr>
+      <tr><td>3. Vulnerability assessment</td><td>One page per vulnerability: metric values with reasons, CVSS-B, CVSS-BTE, vector string, remediation, temporary mitigation, 2 screenshots.</td></tr>
+      <tr><td>4. Final remediation plan</td><td>Ranked list with tokens, plus a justification based on severity, exploitation, deadlines, assets and available controls.</td></tr>
+      <tr><td>5. Reflection</td><td>Which announcements changed your plan and why.</td></tr>
     </tbody>
   </table>
-  <p class="muted">Recommend temporary protection for anything you schedule later rather than leaving it exposed.</p>
+  <p class="muted">Deadline and upload location are announced by the lecturer.</p>
 
   <h2>Assessment</h2>
   <table>
     <thead><tr><th>Criteria</th><th style="text-align:right">Weight</th></tr></thead>
     <tbody>
       <tr><td>Correct identification of affected technologies and vulnerabilities</td><td style="text-align:right">20%</td></tr>
-      <tr><td>Accuracy of CVSS metric selection and scores</td><td style="text-align:right">30%</td></tr>
+      <tr><td>Accuracy of CVSS metric selection and scores (with matching screenshots)</td><td style="text-align:right">30%</td></tr>
       <tr><td>Appropriate response to breaking news</td><td style="text-align:right">15%</td></tr>
       <tr><td>Final remediation plan and justification</td><td style="text-align:right">25%</td></tr>
       <tr><td>Appropriate patches and security mitigations</td><td style="text-align:right">10%</td></tr>
     </tbody>
   </table>
-  <p class="muted">Teams do not need the same final order. Different decisions are acceptable when supported by sound technical reasoning and the available evidence.</p>
+  <p class="muted">Groups may reach different final orders. A different order is accepted when the reasoning is technically sound.</p>
 
-  <p style="margin-top:2rem"><a class="btn" href="sheets.html">Next: get your group fact sheet →</a></p>
+  <p style="margin-top:2rem"><a class="btn" href="sheets.html">Next: download your group report →</a></p>
 </main>
 
 <script src="assets/data.js"></script>
@@ -92,9 +105,9 @@
   document.getElementById("calc").href = CALC_URL;
   const mm = (m) => String(m).padStart(2, "0");
   const S = SCHEDULE, n = S.newsAtMin;
-  const flow = [[`${mm(0)}–${mm(n[0])}`, "Initial assessment: score your two vulnerabilities, set your first token placement"]];
-  n.forEach((t, i) => flow.push([`${mm(t)}–${mm(n[i + 1] ?? S.finalAtMin)}`, `Breaking News #${i + 1}: identify, assess, re-prioritize`]));
-  flow.push([`${mm(S.finalAtMin)}–${mm(S.totalMin)}`, "Final assessment: lock in your final remediation plan"]);
+  const flow = [[`${mm(0)}–${mm(n[0])}`, "Initial assessment: score your 2 vulnerabilities, place your tokens"]];
+  n.forEach((t, i) => flow.push([`${mm(t)}–${mm(n[i + 1] ?? S.finalAtMin)}`, `Breaking News #${i + 1}: answer the 5 questions, update your report`]));
+  flow.push([`${mm(S.finalAtMin)}–${mm(S.totalMin)}`, "Final assessment: complete sections 4 and 5"]);
   document.querySelector("#flow tbody").innerHTML = flow.map(([t, w]) => row([`<code>${t}</code>`, w])).join("");
 </script>
 </body>
