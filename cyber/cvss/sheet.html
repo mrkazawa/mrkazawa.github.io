@@ -74,10 +74,23 @@
     <table>${TOKENS.map(([, n, m]) => `<tr><td style="width:38mm"><b>${n}</b></td><td>${esc(m)}</td></tr>`).join("")}</table>
     <h2>After every breaking news</h2>
     <ol>${QUESTIONS.map(([s, q]) => `<li><b>${s}:</b> ${esc(q)}</li>`).join("")}</ol>
+    <p><b>Calculator:</b> ${richHTML("{CALC}")}</p>
     ${foot("Fact sheet")}
   </div>`;
 
-  /* ---------- page 2: team, rules, advisory log, token plan ---------- */
+  /* ---------- page 2: scoring rules ---------- */
+  const pageRules = `<div class="page">
+    <p class="kick">Group report · how to score</p>
+    <h1>Scoring rules</h1>
+    <p><b>Calculator:</b> ${richHTML("{CALC}")}</p>
+    <h3>Two scores per vulnerability</h3>
+    <table>${SCORE_TERMS.map(([t, d]) => `<tr><td class="mono" style="width:28mm"><b>${t}</b></td><td>${esc(d)}</td></tr>`).join("")}</table>
+    <h3>Rules</h3>
+    <ol>${SCORING_RULES.map((r) => `<li>${richHTML(r)}</li>`).join("")}</ol>
+    ${foot("Scoring rules")}
+  </div>`;
+
+  /* ---------- page 3: team, advisory log, token plan ---------- */
   const page2 = `<div class="page">
     ${head("Group report · one report per group")}
     <table>
@@ -88,17 +101,6 @@
       <tr><th style="width:10mm">No</th><th>Full name</th><th style="width:45mm">NIM</th></tr>
       ${[1, 2, 3, 4, 5, 6].map((i) => `<tr><td>${i}</td><td class="fill"></td><td></td></tr>`).join("")}
     </table>
-    <div class="rule">
-      <b>Scoring rules</b>
-      <ol>
-        <li>Score every vulnerability yourselves in the NIST CVSS v4.0 Calculator (${CALC_URL}) by clicking each metric.</li>
-        <li>Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.</li>
-        <li>Give a one-line reason for every metric value you select.</li>
-        <li>Take 2 screenshots per vulnerability: <b>(1)</b> Base metrics only (CVSS-B); <b>(2)</b> after also setting E, CR, IR and AR (CVSS-BTE).</li>
-        <li>Each screenshot must show the selected metrics, the score and the vector string. Use extra screenshots if they do not fit on one screen.</li>
-        <li>The metric table, vector string and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.</li>
-      </ol>
-    </div>
     <h2>1. Advisory log</h2>
     <p class="small">For each announcement: Yes or No, plus the technical reason (component, version, operating system, configuration, deployment).</p>
     <table>
@@ -132,7 +134,7 @@
       ${METRICS.map(([grp, ms]) => `<tr><td colspan="3" class="grp">${grp}</td></tr>` + ms.map(([a, n]) => `<tr><td><span class="mono"><b>${a}</b></span> ${n}</td><td></td><td></td></tr>`).join("")).join("")}
     </table>
     <table style="margin-top:5pt">
-      <tr><td class="k">CVSS-B score</td><td></td><td class="k">CVSS-BTE score</td><td></td></tr>
+      <tr><td class="k">CVSS-B (Base)</td><td></td><td class="k">CVSS-BTE</td><td></td></tr>
       <tr><td class="k">Vector string (BTE)</td><td colspan="3" class="fill mono"></td></tr>
       <tr><td class="k">Remediation</td><td colspan="3" class="fill-lg"></td></tr>
       <tr><td class="k">Temporary mitigation</td><td colspan="3" class="fill"></td></tr>
@@ -142,13 +144,13 @@
   <div class="page">
     <p class="kick">3. Vulnerability assessment · Group ${g.n}</p>
     <h1>${title} · Screenshots</h1>
-    <p class="small">Full-width screenshots of the NIST calculator. Each must show the selected metrics, the score and the vector string. Add more screenshots below a box if needed.</p>
+    <p class="small">Full-width screenshots of ${richHTML("{CALC}")}. Each must show the vector string and the "CVSS v4.0 Score" line at the top of the page.</p>
     <table>
-      <tr><th>Screenshot 1 · Base metrics only (CVSS-B)</th></tr>
+      <tr><th>Screenshot 1 · Base metrics only → CVSS-B</th></tr>
       <tr style="height:100mm"><td class="shot" style="height:100mm">Paste screenshot here</td></tr>
     </table>
     <table style="margin-top:8pt">
-      <tr><th>Screenshot 2 · Base + E, CR, IR, AR (CVSS-BTE)</th></tr>
+      <tr><th>Screenshot 2 · Base + E, CR, IR, AR → CVSS-BTE</th></tr>
       <tr style="height:100mm"><td class="shot" style="height:100mm">Paste screenshot here</td></tr>
     </table>
     ${foot(title + " · Screenshots")}
@@ -176,7 +178,7 @@
     ${foot("Final plan")}
   </div>`;
 
-  let html = page1 + page2 + vulnPages + pageEnd;
+  let html = page1 + pageRules + page2 + vulnPages + pageEnd;
   // Word ignores CSS page breaks on <div>; give it explicit breaks.
   if (p.has("docx")) html = html.replace(/<\/div>\s*<div class="page">/g, '</div><br clear="all" style="page-break-before:always"><div class="page">');
   out.innerHTML = html;

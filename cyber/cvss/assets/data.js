@@ -22,6 +22,28 @@ const TOKENS = [
   ["blue", "Scheduled Patch", "Remaining vulnerabilities, within seven days, with temporary mitigations where necessary."],
 ];
 
+/* Scoring rules shown on the briefing page, in the PDF and in the DOCX.
+   **text** = bold, {CALC} = clickable calculator link. */
+const SCORE_TERMS = [
+  ["CVSS-B", "Base score. Only the 11 Base metrics are set; E, CR, IR and AR stay Not Defined (X)."],
+  ["CVSS-BTE", "Final score. The same Base metrics, plus Exploit Maturity (E) and CR, IR, AR."],
+];
+const SCORING_RULES = [
+  "Open the NIST CVSS v4.0 Calculator: {CALC}. Score every vulnerability there yourselves.",
+  "The 11 Base metrics start pre-selected (AV:N, AC:L, AT:N, PR:N, UI:N, VC/VI/VA/SC/SI/SA:N). Click every Base metric on purpose. A default value is not an answer.",
+  "Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.",
+  "Write a one-line reason for every metric value.",
+  "Set the Base metrics only, then take **Screenshot 1**. The score shown is your **CVSS-B**.",
+  "Keep those Base metrics, also set E, CR, IR and AR, then take **Screenshot 2**. The score shown is your **CVSS-BTE**.",
+  "Leave every other metric (Supplemental, Modified Base) at Not Defined (X).",
+  "The calculator labels both scores \"CVSS v4.0 Score\". The vector string and the score stay pinned at the top of the page: each screenshot must show both.",
+  "Metric table, vector string, score and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.",
+];
+function richHTML(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace("{CALC}", `<a href="${CALC_URL}" target="_blank" rel="noopener">${CALC_URL}</a>`);
+}
+
 const QUESTIONS = [
   ["Identify", "Is our application affected by this announcement?"],
   ["Assess", "What vulnerability or threat information has changed?"],

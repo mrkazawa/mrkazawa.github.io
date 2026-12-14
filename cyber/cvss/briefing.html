@@ -43,20 +43,9 @@
   <p>If a breaking news announcement applies to your application, it becomes a new vulnerability. Record it in <b>Added vulnerability A</b> (and <b>B</b> if a second one applies), score it, and include it in your token plan. If none applies, write “Not used”.</p>
 
   <h2>Scoring rules</h2>
-  <ol class="steps">
-    <li>Use the <a id="calc" target="_blank" rel="noopener">NIST CVSS v4.0 Calculator</a>. Click every metric yourselves.</li>
-    <li>Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.</li>
-    <li>Write a one-line reason for every metric value.</li>
-    <li>Set these metrics: all 11 <b>Base</b> metrics, <b>Exploit Maturity (E)</b>, and <b>CR, IR, AR</b>. Leave every other metric as <i>Not Defined</i>.</li>
-    <li>Take 2 screenshots per vulnerability:
-      <ul>
-        <li><b>Screenshot 1</b>: Base metrics only. The calculator shows <b>CVSS-B</b>.</li>
-        <li><b>Screenshot 2</b>: after also setting E, CR, IR and AR. The calculator shows <b>CVSS-BTE</b>.</li>
-      </ul>
-    </li>
-    <li>Each screenshot must show the selected metrics, the score and the vector string. Use extra screenshots if they do not fit on one screen.</li>
-    <li>Metric table, vector string and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.</li>
-  </ol>
+  <p>Each vulnerability gets two scores:</p>
+  <table id="terms"><thead><tr><th>Score</th><th>Meaning</th></tr></thead><tbody></tbody></table>
+  <ol class="steps" id="rules"></ol>
   <p class="muted">A patch fixes a vulnerability. It does not change its Base score to 0.</p>
 
   <h2>General assumptions</h2>
@@ -102,7 +91,8 @@
   document.querySelector("#tokens tbody").innerHTML = TOKENS.map(([c, n, m]) => row([`<span class="tok ${c}"></span><b>${n}</b>`, esc(m)])).join("");
   document.querySelector("#questions tbody").innerHTML = QUESTIONS.map(([s, q], i) => row([`<b>${i + 1}. ${s}</b>`, esc(q)])).join("");
   document.querySelector("#assumptions").innerHTML = ASSUMPTIONS.map((a) => `<li>${esc(a)}</li>`).join("");
-  document.getElementById("calc").href = CALC_URL;
+  document.querySelector("#terms tbody").innerHTML = SCORE_TERMS.map(([t, d]) => row([`<code>${t}</code>`, esc(d)])).join("");
+  document.getElementById("rules").innerHTML = SCORING_RULES.map((r) => `<li>${richHTML(r)}</li>`).join("");
   const mm = (m) => String(m).padStart(2, "0");
   const S = SCHEDULE, n = S.newsAtMin;
   const flow = [[`${mm(0)}–${mm(n[0])}`, "Initial assessment: score your 2 vulnerabilities, place your tokens"]];

@@ -12,7 +12,11 @@ const DOCX = (() => {
       (o.mono ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>' : "") + (o.caps ? "<w:caps/>" : "");
     return `<w:r>${pr ? `<w:rPr>${pr}</w:rPr>` : ""}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
   }
-  const runs = (r) => (typeof r === "string" ? run(r) : r.map((x) => (typeof x === "string" ? run(x) : run(x[0], x[1]))).join(""));
+  const link = (url, sz = 0, text = url) => `<w:hyperlink r:id="rIdCalc" w:history="1"><w:r><w:rPr><w:color w:val="1F5FBF"/><w:u w:val="single"/>${sz ? `<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>` : ""}</w:rPr><w:t xml:space="preserve">${X(text)}</w:t></w:r></w:hyperlink>`;
+  // **bold** and {CALC} (calculator hyperlink) markup, shared with data.js
+  const rich = (s) => ({ xml: s.split(/(\*\*.+?\*\*|\{CALC\})/).filter(Boolean)
+    .map((p) => (p === "{CALC}" ? link(CALC_URL) : p.startsWith("**") ? run(p.slice(2, -2), { b: true }) : run(p))).join("") });
+  const runs = (r) => (typeof r === "string" ? run(r) : r.xml ? r.xml : r.map((x) => (typeof x === "string" ? run(x) : x.xml ? x.xml : run(x[0], x[1]))).join(""));
   function para(r, o = {}) {
     const pr = `<w:spacing w:before="${o.before ?? 0}" w:after="${o.after ?? 80}"/>` +
       (o.indent ? '<w:ind w:left="340" w:hanging="340"/>' : "") +
@@ -26,8 +30,8 @@ const DOCX = (() => {
   const h2 = (t) => para([[t, { b: true, sz: 22, caps: true }]], { before: 200, after: 60, keep: true });
   const h3 = (t) => para([[t, { b: true, sz: 21 }]], { before: 120, after: 40, keep: true });
   const small = (t) => para([[t, { color: GREY, sz: 17 }]], { after: 60 });
-  const bullets = (items) => items.map((t) => para([["•\t"], ...(typeof t === "string" ? [t] : t)], { indent: true, after: 30 })).join("");
-  const numbered = (items) => items.map((t, i) => para([[`${i + 1}.\t`], ...(typeof t === "string" ? [t] : t)], { indent: true, after: 30 })).join("");
+  const bullets = (items) => items.map((t) => para([["•\t"], ...(typeof t === "string" ? [t] : Array.isArray(t) ? t : [t])], { indent: true, after: 30 })).join("");
+  const numbered = (items) => items.map((t, i) => para([[`${i + 1}.\t`], ...(typeof t === "string" ? [t] : Array.isArray(t) ? t : [t])], { indent: true, after: 30 })).join("");
 
   // cell: string | {t, fill, span, center, vcenter, b, color, sz, mono}
   function table(cols, rows, o = {}) {
@@ -77,25 +81,26 @@ const DOCX = (() => {
       h2("General assumptions"), bullets(ASSUMPTIONS),
       h2("Patch tokens"), table([mm(40), W - mm(40)], TOKENS.map(([, n, m]) => [{ t: n, b: true }, m])),
       h2("After every breaking news"), numbered(QUESTIONS.map(([s, q]) => [[s + ": ", { b: true }], q])),
+      para([["Calculator: ", { b: true }], { xml: link(CALC_URL) }], { before: 120 }),
       foot("Fact sheet"), PAGE);
 
-    // Page 2 — team, rules, advisory log, token plan
-    const fill = mm(8);
+    // Page 2 — how to score
+    out.push(kick("Group report · how to score"), h1("Scoring rules"),
+      para([["Calculator: ", { b: true }], { xml: link(CALC_URL) }], { after: 120 }),
+      h3("Two scores per vulnerability"),
+      table([mm(30), W - mm(30)], SCORE_TERMS.map(([t, d]) => [{ t, b: true, mono: true }, d])),
+      h3("Rules"), numbered(SCORING_RULES.map(rich)),
+      foot("Scoring rules"), PAGE);
+
+    // Page 3 — team, advisory log, token plan
+    const fill = mm(7);
     out.push(kick("Group report · one report per group"), title(),
       table([mm(36), W - mm(36)], [{ cells: [k("Group name"), ""], h: fill }]),
       h3("Members"),
       table([mm(12), W - mm(62), mm(50)], [[th("No"), th("Full name"), th("NIM")], ...[1, 2, 3, 4, 5, 6].map((i) => ({ cells: [String(i), "", ""], h: fill }))]),
-      table([W], [[{ xml: para([["Scoring rules", { b: true }]], { after: 40 }) + numbered([
-        `Score every vulnerability yourselves in the NIST CVSS v4.0 Calculator (${CALC_URL}) by clicking each metric.`,
-        "Do not use AI tools to choose metrics. Do not copy a vector string or score from any other source.",
-        "Give a one-line reason for every metric value you select.",
-        [["Take 2 screenshots per vulnerability: "], ["(1)", { b: true }], [" Base metrics only (CVSS-B); "], ["(2)", { b: true }], [" after also setting E, CR, IR and AR (CVSS-BTE)."]],
-        "Each screenshot must show the selected metrics, the score and the vector string. Use extra screenshots if they do not fit on one screen.",
-        "The metric table, vector string and screenshots must match. A vulnerability without matching screenshots scores 0 for CVSS accuracy.",
-      ]) }]]),
       h2("1. Advisory log"),
       small("For each announcement: Yes or No, plus the technical reason (component, version, operating system, configuration, deployment)."),
-      table([mm(16), mm(22), W - mm(38)], [[th("News"), th("Affected?"), th("Technical reason")], ...NEWS.map((n) => ({ cells: [{ t: "#" + n.n, b: true }, "Yes / No", ""], h: mm(15) }))]),
+      table([mm(16), mm(22), W - mm(38)], [[th("News"), th("Affected?"), th("Technical reason")], ...NEWS.map((n) => ({ cells: [{ t: "#" + n.n, b: true }, "Yes / No", ""], h: mm(10) }))]),
       h2("2. Token plan"), small("Write the vulnerability ID under each token at every stage."),
       table([mm(36), ...Array(3).fill(Math.floor((W - mm(36)) / 3))], [[th("Stage"), th("Emergency (today)"), th("Urgent (24 h)"), th("Scheduled (7 days)")],
         ...["Initial assessment", "After News #1", "After News #2", "After News #3", "After News #4", "Final plan"].map((s) => ({ cells: [s, "", "", ""], h: fill }))]),
@@ -114,15 +119,15 @@ const DOCX = (() => {
         table([mm(66), mm(24), W - mm(90)], [[th("Metric"), th("Value"), th("Reason (one line)")],
           ...METRICS.flatMap(([grp, ms]) => [[{ t: grp, span: 3, fill: BAND, b: true, sz: 17, color: GREY }],
             ...ms.map(([a, n]) => [{ t: [[a + " ", { b: true, mono: true }], n] }, "", ""])])]),
-        table(k4, [[k("CVSS-B score"), "", k("CVSS-BTE"), ""],
+        table(k4, [[k("CVSS-B (Base)"), "", k("CVSS-BTE"), ""],
           { cells: [k("Vector string (BTE)"), { t: "", span: 3 }], h: fill },
           { cells: [k("Remediation"), { t: "", span: 3 }], h: mm(16) },
           { cells: [k("Temporary mitigation"), { t: "", span: 3 }], h: fill }]),
         foot(heading), PAGE,
         kick(`3. Vulnerability assessment · Group ${g.n}`), h1(heading + " · Screenshots"),
-        small("Full-width screenshots of the NIST calculator. Each must show the selected metrics, the score and the vector string. Add more screenshots below a box if needed."),
-        table([W], [[th("Screenshot 1 · Base metrics only (CVSS-B)")], { cells: [{ t: "Paste screenshot here", center: true, vcenter: true, color: "8A909C" }], h: mm(100) }]),
-        table([W], [[th("Screenshot 2 · Base + E, CR, IR, AR (CVSS-BTE)")], { cells: [{ t: "Paste screenshot here", center: true, vcenter: true, color: "8A909C" }], h: mm(100) }]),
+        para([["Full-width screenshots of ", { color: GREY, sz: 17 }], { xml: link(CALC_URL, 17) }, [". Each must show the vector string and the \"CVSS v4.0 Score\" line at the top of the page.", { color: GREY, sz: 17 }]], { after: 60 }),
+        table([W], [[th("Screenshot 1 · Base metrics only → CVSS-B")], { cells: [{ t: "Paste screenshot here", center: true, vcenter: true, color: "8A909C" }], h: mm(100) }]),
+        table([W], [[th("Screenshot 2 · Base + E, CR, IR, AR → CVSS-BTE")], { cells: [{ t: "Paste screenshot here", center: true, vcenter: true, color: "8A909C" }], h: mm(100) }]),
         foot(heading + " · Screenshots"), PAGE);
     };
     g.vulns.forEach(([id, t, d]) => vuln(`${id} · ${t}`, id, para(d, { after: 0 }), "—"));
@@ -143,7 +148,7 @@ const DOCX = (() => {
       foot("Final plan"));
 
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + out.join("") +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + out.join("") +
       `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${mm(14)}" w:right="${mm(15)}" w:bottom="${mm(14)}" w:left="${mm(15)}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   }
 
@@ -154,7 +159,7 @@ const DOCX = (() => {
   const FILES = (doc) => [
     ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
     ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-    ["word/_rels/document.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["word/_rels/document.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdCalc" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + CALC_URL + '" TargetMode="External"/></Relationships>'],
     ["word/document.xml", doc],
     ["word/styles.xml", STYLES],
   ];
