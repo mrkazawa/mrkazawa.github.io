@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group fact sheet · Patch or Panic?</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: #16181d; font-size: 10pt; line-height: 1.45; background: #fff; }
+  .page { max-width: 180mm; margin: 0 auto; }
+  .page + .page { break-before: page; }
+  @media screen { body { background: #e9eaed; padding: 16px 0; } .page { background: #fff; padding: 14mm 15mm; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.15); max-width: 210mm; } }
+  .mast { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #16181d; padding-bottom: 6px; margin-bottom: 10px; }
+  .mast .kick { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #c8102e; font-weight: 700; }
+  .mast h1 { margin: 2px 0 0; font-size: 20pt; line-height: 1.15; }
+  .mast .gno { font-family: Consolas, ui-monospace, monospace; font-size: 28pt; font-weight: 700; color: #c8102e; line-height: 1; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 5px; color: #16181d; }
+  .grid { display: grid; grid-template-columns: 32mm 1fr; gap: 3px 10px; }
+  .grid dt { font-weight: 700; color: #5b6270; }
+  .grid dd { margin: 0; }
+  .chips span { display: inline-block; border: 1px solid #16181d; border-radius: 3px; padding: 0 5px; margin: 0 3px 3px 0; font-family: Consolas, ui-monospace, monospace; font-size: 8.8pt; }
+  .note { border-left: 3px solid #c8102e; padding: 4px 8px; background: #faf6f6; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #b9bdc6; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eef0f3; font-size: 9pt; }
+  .vuln td.id { font-family: Consolas, ui-monospace, monospace; font-weight: 700; white-space: nowrap; }
+  .fill { height: 7mm; }
+  .fill2 { height: 11mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 8.6pt; color: #5b6270; }
+  ul, ol { margin: 4px 0; padding-left: 16px; }
+  li { margin: 2px 0; }
+  .tok { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+  .red { background: #c8102e; } .orange { background: #d96a00; } .blue { background: #1f5fbf; }
+  .foot { margin-top: 10px; font-size: 8pt; color: #5b6270; border-top: 1px solid #d6d9df; padding-top: 4px; display: flex; justify-content: space-between; }
+  .err { padding: 40px; font-size: 14pt; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  const p = new URLSearchParams(location.search);
+  const g = GROUPS.find((x) => x.n === Number(p.get("g")));
+  const out = document.getElementById("out");
+  if (!g) { out.innerHTML = '<div class="err">Unknown group. Use <code>sheet.html?g=1</code> … <code>?g=8</code>.</div>'; return; }
+  document.title = `Group ${g.n} · ${g.name} · Patch or Panic?`;
+  const foot = (pg) => `<div class="foot"><span>Patch or Panic? · CVSS v4.0 crisis simulation</span><span>Group ${g.n} · page ${pg} of 2</span></div>`;
+  const mast = (sub) => `<div class="mast"><div><div class="kick">${sub}</div><h1>${esc(g.name)}</h1></div><div class="gno">G${g.n}</div></div>`;
+
+  const vulnRows = g.vulns.map(([id, t, d]) => `
+    <tr class="vuln"><td class="id">${id}</td><td><b>${esc(t)}</b><br>${esc(d)}</td></tr>
+    <tr><td colspan="2"><span class="small">CVSS v4.0 vector</span><div class="fill"></div>
+      <div class="two"><div><span class="small">Base score / severity</span><div class="fill"></div></div><div><span class="small">Contextualized score (E, CR / IR / AR)</span><div class="fill"></div></div></div></td></tr>`).join("");
+
+  const page1 = `<section class="page">
+    ${mast("Patch or Panic? · Group fact sheet")}
+    <dl class="grid">
+      <dt>Business function</dt><dd>${esc(g.fn)}</dd>
+      <dt>Important assets</dt><dd>${esc(g.assets)}</dd>
+      <dt>Technology stack</dt><dd class="chips">${g.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</dd>
+      <dt>Deployment</dt><dd>${esc(g.deploy)}</dd>
+      <dt>Business context</dt><dd>${esc(g.context)}</dd>
+    </dl>
+    ${g.inventory ? `<div class="note"><b>Additional inventory information.</b> ${esc(g.inventory)}</div>` : ""}
+    <h2>Starting vulnerabilities</h2>
+    <table>${vulnRows}</table>
+    <h2>General assumptions</h2>
+    <ul>${ASSUMPTIONS.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+    <p class="small">Calculator: ${CALC_URL} · Technology versions are intentionally outdated for this simulation.</p>
+    ${foot(1)}
+  </section>`;
+
+  const advisoryRows = NEWS.map((n) => `<tr><td><b>#${n.n}</b></td><td style="width:22mm">Yes / No</td><td class="fill2"></td></tr>`).join("");
+  const stages = ["Initial assessment", "After News #1", "After News #2", "After News #3", "After News #4", "Final plan"];
+  const planRows = stages.map((s) => `<tr><td>${s}</td><td class="fill"></td><td></td><td></td></tr>`).join("");
+
+  const page2 = `<section class="page">
+    ${mast("Team worksheet")}
+    <h2>Patch tokens</h2>
+    <table><tbody>${TOKENS.map(([c, n, m]) => `<tr><td style="width:42mm"><span class="tok ${c}"></span><b>${n}</b></td><td>${esc(m)}</td></tr>`).join("")}</tbody></table>
+    <h2>After every breaking news</h2>
+    <ol>${QUESTIONS.map(([s, q]) => `<li><b>${s}:</b> ${esc(q)}</li>`).join("")}</ol>
+    <p class="small">Not affected? Record only the reason; no CVSS score needed for that CVE. Score Base metrics, Exploit Maturity (E), and CR / IR / AR.</p>
+    <h2>Advisory log</h2>
+    <table><thead><tr><th style="width:12mm">News</th><th>Affected?</th><th>Technical reason (component, version, OS, configuration, deployment)</th></tr></thead><tbody>${advisoryRows}</tbody></table>
+    <h2>Token plan</h2>
+    <table><thead><tr><th style="width:38mm">Stage</th><th><span class="tok red"></span>Emergency (today)</th><th><span class="tok orange"></span>Urgent (24 h)</th><th><span class="tok blue"></span>Scheduled (7 days)</th></tr></thead><tbody>${planRows}</tbody></table>
+    <p class="small">Be ready to explain every significant priority change. You are graded on the quality of your decisions, not on how high your scores are.</p>
+    ${foot(2)}
+  </section>`;
+
+  out.innerHTML = page1 + page2;
+})();
+</script>
+</body>
+</html>

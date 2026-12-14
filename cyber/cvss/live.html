@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live session · Patch or Panic?</title>
+<link rel="stylesheet" href="assets/live.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">Patch <span>or</span> Panic?</a>
+  <span class="tag" id="speedTag" hidden></span>
+  <div class="ctrls">
+    <button id="bPause" hidden title="Pause / resume (Space)">Pause</button>
+    <button id="bNext" hidden title="Jump to the next event (N)">Next event ⏭</button>
+    <button id="bReset" hidden title="Reset the session">Reset</button>
+    <button id="bSound" title="Sound on/off (M)">Sound: on</button>
+    <button id="bTest" title="Play the alert sound once">Test sound</button>
+    <button id="bFull" title="Fullscreen (F)">Fullscreen</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="phase" id="phase">Ready</div>
+  <div class="clock" id="clock">50:00</div>
+  <div class="sub" id="sub">Press Start when every group has its fact sheet.</div>
+  <button class="start" id="bStart">Start</button>
+
+  <div class="timeline" id="timeline" aria-hidden="true">
+    <div class="fill" id="fill"></div>
+    <div class="now" id="now"></div>
+  </div>
+  <div class="tlabels" id="tlabels"></div>
+
+  <section class="lower">
+    <div class="qs">
+      <h2>After every breaking news</h2>
+      <ol id="qs"></ol>
+    </div>
+    <div class="past">
+      <h2>Announcements so far</h2>
+      <div id="past"><p class="none">None yet.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="unlock" id="unlock" hidden>Click anywhere to enable sound</div>
+
+<div class="news" id="news" hidden role="dialog" aria-live="assertive" aria-label="Breaking news">
+  <div class="nband">
+    <div class="nbadge"><i></i>BREAKING NEWS</div>
+    <div class="nkick" id="nKick"></div>
+    <div class="nclock">
+      <div><small>Session</small><b id="nClock">--:--</b></div>
+      <div><small id="nLeftLbl">On screen</small><b id="nLeft">3:00</b></div>
+      <button class="nclose" id="nClose" title="Hide this announcement (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="nbody">
+    <div class="nhead">
+      <div class="nnum" id="nNum"></div>
+      <h1 id="nTitle"></h1>
+      <div class="ncve" id="nCve"></div>
+    </div>
+    <div class="ncols" id="nCols"></div>
+  </div>
+  <div class="ticker"><div class="tk" id="nTicker"></div></div>
+  <div class="nprog"><div id="nProg"></div></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/live.js"></script>
+</body>
+</html>

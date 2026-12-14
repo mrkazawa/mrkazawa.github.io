@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Patch or Panic?</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Patch <span>or</span> Panic?</a>
+  <nav>
+    <a href="briefing.html" aria-current="page">1 · Briefing</a>
+    <a href="sheets.html">2 · Fact sheets</a>
+    <a href="live.html">3 · Live session</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Briefing</h1>
+  <p class="lede">You are the application security team for one of eight university information systems. A recent audit found vulnerabilities, the developers cannot fix everything at once, and new advisories will keep arriving.</p>
+
+  <div class="callout">The challenge is not to obtain the highest CVSS score, but to make the best security decision with the information currently available.</div>
+
+  <h2>Your patch tokens</h2>
+  <p>Each team holds three tokens. Move them whenever breaking news arrives. Nothing is actually patched during the session: the tokens are your current remediation plan, finalized at the end.</p>
+  <table id="tokens"><thead><tr><th>Token</th><th>Meaning</th></tr></thead><tbody></tbody></table>
+
+  <h2>After every breaking news</h2>
+  <table id="questions"><thead><tr><th>Step</th><th>Question</th></tr></thead><tbody></tbody></table>
+  <p class="muted">If your application is not affected, record only the reason. You do not need to calculate a CVSS score for that CVE.</p>
+
+  <h2>What to score</h2>
+  <p>Use the <a id="calc" target="_blank" rel="noopener">NIST CVSS v4.0 Calculator</a>. Focus on:</p>
+  <ul>
+    <li><b>Base metrics</b> — technical severity of the vulnerability.</li>
+    <li><b>Exploit Maturity (<code>E</code>)</b> — what threat intelligence says right now.</li>
+    <li><b>Security requirements (<code>CR</code>, <code>IR</code>, <code>AR</code>)</b> — how much confidentiality, integrity and availability matter for your application.</li>
+  </ul>
+  <p class="muted">Leave Modified Base and Supplemental metrics undefined unless you have evidence to justify them. A patch resolves a vulnerability; it does not change its original Base score to zero.</p>
+
+  <h2>General assumptions</h2>
+  <ul id="assumptions"></ul>
+
+  <h2>Session flow (50 minutes)</h2>
+  <table id="flow"><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody></tbody></table>
+  <p class="muted">Each breaking news stays on the projector for 3 minutes. Copy down the details you need while it is visible. The clock keeps running.</p>
+
+  <h2>Individual submission</h2>
+  <p>You work as a team, but each student submits a concise report:</p>
+  <ol class="steps">
+    <li><b>A. Application profile</b> — application, technology stack, deployment environment, important information assets.</li>
+    <li><b>B. Security advisory assessment</b> — which announcements affected your application and which did not, with a technical justification for each.</li>
+    <li><b>C. Final vulnerability assessment</b> — for every applicable vulnerability: description, CVE (if any), CVSS v4.0 Base score, final contextualized score, final vector string, recommended remediation. Include screenshots of your final calculator assessments.</li>
+    <li><b>D. Final remediation plan</b> — rank all applicable vulnerabilities; name what is fixed today, within 24 hours, and scheduled. Justify with technical severity, active exploitation, operational requirements, affected assets, and available controls.</li>
+    <li><b>E. Reflection</b> — how the breaking news changed your plan, or why the original plan remained appropriate.</li>
+  </ol>
+
+  <h3>Example remediation table</h3>
+  <table>
+    <thead><tr><th>Priority</th><th>Vulnerability</th><th>Base CVSS</th><th>Final CVSS</th><th>Remediation</th><th>Deadline</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Dependency CVE</td><td>…</td><td>…</td><td>Upgrade the dependency and verify the feature still works</td><td>Today</td></tr>
+      <tr><td>2</td><td>Access control flaw</td><td>…</td><td>…</td><td>Correct server-side access control</td><td>Within 24 hours</td></tr>
+      <tr><td>3</td><td>Integrity flaw</td><td>…</td><td>…</td><td>Enforce resource ownership validation; temporary mitigation now</td><td>Within 7 days</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Recommend temporary protection for anything you schedule later rather than leaving it exposed.</p>
+
+  <h2>Assessment</h2>
+  <table>
+    <thead><tr><th>Criteria</th><th style="text-align:right">Weight</th></tr></thead>
+    <tbody>
+      <tr><td>Correct identification of affected technologies and vulnerabilities</td><td style="text-align:right">20%</td></tr>
+      <tr><td>Accuracy of CVSS metric selection and scores</td><td style="text-align:right">30%</td></tr>
+      <tr><td>Appropriate response to breaking news</td><td style="text-align:right">15%</td></tr>
+      <tr><td>Final remediation plan and justification</td><td style="text-align:right">25%</td></tr>
+      <tr><td>Appropriate patches and security mitigations</td><td style="text-align:right">10%</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Teams do not need the same final order. Different decisions are acceptable when supported by sound technical reasoning and the available evidence.</p>
+
+  <p style="margin-top:2rem"><a class="btn" href="sheets.html">Next: get your group fact sheet →</a></p>
+</main>
+
+<script src="assets/data.js"></script>
+<script>
+  const row = (cells) => "<tr>" + cells.map((c) => "<td>" + c + "</td>").join("") + "</tr>";
+  document.querySelector("#tokens tbody").innerHTML = TOKENS.map(([c, n, m]) => row([`<span class="tok ${c}"></span><b>${n}</b>`, esc(m)])).join("");
+  document.querySelector("#questions tbody").innerHTML = QUESTIONS.map(([s, q], i) => row([`<b>${i + 1}. ${s}</b>`, esc(q)])).join("");
+  document.querySelector("#assumptions").innerHTML = ASSUMPTIONS.map((a) => `<li>${esc(a)}</li>`).join("");
+  document.getElementById("calc").href = CALC_URL;
+  const mm = (m) => String(m).padStart(2, "0");
+  const S = SCHEDULE, n = S.newsAtMin;
+  const flow = [[`${mm(0)}–${mm(n[0])}`, "Initial assessment: score your two vulnerabilities, set your first token placement"]];
+  n.forEach((t, i) => flow.push([`${mm(t)}–${mm(n[i + 1] ?? S.finalAtMin)}`, `Breaking News #${i + 1}: identify, assess, re-prioritize`]));
+  flow.push([`${mm(S.finalAtMin)}–${mm(S.totalMin)}`, "Final assessment: lock in your final remediation plan"]);
+  document.querySelector("#flow tbody").innerHTML = flow.map(([t, w]) => row([`<code>${t}</code>`, w])).join("");
+</script>
+</body>
+</html>

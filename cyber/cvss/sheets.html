@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group fact sheets · Patch or Panic?</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Patch <span>or</span> Panic?</a>
+  <nav>
+    <a href="briefing.html">1 · Briefing</a>
+    <a href="sheets.html" aria-current="page">2 · Fact sheets</a>
+    <a href="live.html">3 · Live session</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Group fact sheets</h1>
+  <p class="lede">Choose your group, then download its PDF. Page 1 is your application profile and starting vulnerabilities; page 2 is your team worksheet.</p>
+
+  <div class="picker" id="picker" role="group" aria-label="Choose your group"></div>
+
+  <div class="sheetbar" id="bar" hidden>
+    <a class="btn" id="dl" download>Download PDF</a>
+    <a class="btn ghost" id="open" target="_blank" rel="noopener">Open in new tab</a>
+    <span class="muted" id="label"></span>
+  </div>
+  <iframe class="preview" id="preview" title="Fact sheet preview" hidden></iframe>
+  <p class="muted" id="hint">Your group number is given by the lecturer.</p>
+</main>
+
+<script src="assets/data.js"></script>
+<script>
+  const picker = document.getElementById("picker");
+  picker.innerHTML = GROUPS.map((g) => `<button type="button" data-g="${g.n}" aria-pressed="false"><b>GROUP ${g.n}</b>${esc(g.name)}</button>`).join("");
+  function choose(n) {
+    const g = GROUPS.find((x) => x.n === n);
+    if (!g) return;
+    picker.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.g) === n)));
+    const pdf = "pdf/" + slug(g) + ".pdf";
+    document.getElementById("dl").href = pdf;
+    document.getElementById("dl").setAttribute("download", slug(g) + ".pdf");
+    document.getElementById("open").href = pdf;
+    document.getElementById("label").textContent = `Group ${g.n} · ${g.name}`;
+    const f = document.getElementById("preview");
+    f.src = "sheet.html?g=" + n;
+    f.hidden = false;
+    document.getElementById("bar").hidden = false;
+    document.getElementById("hint").hidden = true;
+    history.replaceState(null, "", "#g" + n);
+  }
+  picker.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(Number(b.dataset.g)); });
+  const m = location.hash.match(/^#g(\d)$/);
+  if (m) choose(Number(m[1]));
+</script>
+</body>
+</html>
