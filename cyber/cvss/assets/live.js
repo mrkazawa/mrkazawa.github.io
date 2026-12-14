@@ -1,7 +1,7 @@
 /* Patch or Panic? — live projector screen.
    State lives in localStorage, so a page reload keeps the clock.
    Rehearsal: live.html?speed=20 runs the clock 20x faster (separate saved state). */
-(() => {
+function bootLive(NEWS) {
   const S = SCHEDULE;
   const TOTAL = S.totalMin * 60;
   const SHOW = S.newsShowSec;
@@ -295,4 +295,36 @@
 
   tick();
   setInterval(tick, 200);
+}
+
+/* ---------------- lecturer unlock ----------------
+   The news text ships only as AES-GCM ciphertext (assets/news.enc.js).
+   It is decrypted in this browser with the lecturer passphrase and kept
+   in sessionStorage, so a reload in the same tab does not ask again. */
+(() => {
+  const SKEY = "pop-news-v1";
+  const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function decrypt(pass) {
+    const E = NEWS_ENC;
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: fromB64(E.salt), iterations: E.iter }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(E.iv) }, key, fromB64(E.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  const lock = document.getElementById("lock");
+  const go = (news) => { lock.hidden = true; bootLive(news); };
+  try { const saved = JSON.parse(sessionStorage.getItem(SKEY)); if (saved) return go(saved); } catch {}
+  lock.hidden = false;
+  const form = document.getElementById("lockForm"), input = document.getElementById("lockPass"), msg = document.getElementById("lockMsg");
+  input.focus();
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    msg.textContent = "Checking…";
+    try {
+      const news = await decrypt(input.value.trim());
+      sessionStorage.setItem(SKEY, JSON.stringify(news));
+      input.value = "";
+      go(news);
+    } catch { msg.textContent = "Wrong passphrase."; input.select(); }
+  };
 })();

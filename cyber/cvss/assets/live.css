@@ -106,3 +106,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font); displ
   .tk { animation-duration: 60s; }
   .news { animation: none; }
 }
+
+/* lecturer unlock */
+.lock { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0b0f17; }
+.lock[hidden] { display: none; }
+.lock form { width: min(420px, 90vw); text-align: center; color: #e8ecf3; }
+.lock h1 { margin: 0 0 6px; font-size: 28px; }
+.lock p { margin: 0 0 18px; color: #9aa4b5; }
+.lock input { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 18px; border-radius: 8px; border: 1px solid #2c3546; background: #121826; color: #fff; }
+.lock button { margin-top: 12px; width: 100%; padding: 12px; font: inherit; font-size: 17px; font-weight: 700; border: 0; border-radius: 8px; background: #e0313f; color: #fff; cursor: pointer; }
+.lock .lockmsg { margin-top: 12px; min-height: 1.4em; color: #ff8a8a; }

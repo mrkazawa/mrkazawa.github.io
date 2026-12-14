@@ -105,7 +105,7 @@
     <p class="small">For each announcement: Yes or No, plus the technical reason (component, version, operating system, configuration, deployment).</p>
     <table>
       <tr><th style="width:15mm">News</th><th style="width:20mm">Affected?</th><th>Technical reason</th></tr>
-      ${NEWS.map((n) => `<tr><td><b>#${n.n}</b></td><td>Yes / No</td><td class="fill-lg"></td></tr>`).join("")}
+      ${Array.from({ length: NEWS_COUNT }, (_, i) => ({ n: i + 1 })).map((n) => `<tr><td><b>#${n.n}</b></td><td>Yes / No</td><td class="fill-lg"></td></tr>`).join("")}
     </table>
     <h2>2. Token plan</h2>
     <p class="small">Write the vulnerability ID under each token at every stage.</p>

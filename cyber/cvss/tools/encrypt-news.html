@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Encrypt breaking news (lecturer, local only)</title>
+<meta name="robots" content="noindex">
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}input{font:inherit;padding:6px 8px;width:260px}button{font:inherit;padding:6px 14px}#msg{margin-top:14px}code{background:#eee;padding:1px 4px}</style>
+</head><body>
+<h1>Encrypt breaking news</h1>
+<p>Open this file locally (double-click it). It reads <code>private/news.js</code>, which is never committed, and produces <code>assets/news.enc.js</code>.</p>
+<ol><li>Type the passphrase you will use on the live page (10+ characters).</li>
+<li>Click <b>Encrypt</b>, then save the download as <code>cyber/cvss/assets/news.enc.js</code>, replacing the old file.</li>
+<li>Commit and push <code>assets/news.enc.js</code>.</li></ol>
+<p><input id="pass" type="text" placeholder="passphrase" autocomplete="off"> <button id="go">Encrypt</button></p>
+<div id="msg"></div>
+<pre id="out" hidden></pre>
+<script src="../private/news.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
+async function encrypt(pass) {
+  const ITER = 600000;
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: ITER }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(NEWS))));
+  return "/* Encrypted breaking news (AES-GCM 256, PBKDF2-SHA256). Unlock on live.html with the lecturer passphrase. */\nconst NEWS_ENC = "
+    + JSON.stringify({ iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }) + ";\n";
+}
+$("go").onclick = async () => {
+  const pass = $("pass").value.trim();
+  if (typeof NEWS === "undefined") { $("msg").textContent = "private/news.js not found next to this folder."; return; }
+  if (pass.length < 10) { $("msg").textContent = "Use at least 10 characters."; return; }
+  $("msg").textContent = "Encrypting…";
+  const js = await encrypt(pass);
+  $("out").textContent = js;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+  a.download = "news.enc.js"; a.textContent = "Download news.enc.js";
+  $("msg").innerHTML = "Done. "; $("msg").append(a); a.click();
+};
+</script>
+</body></html>

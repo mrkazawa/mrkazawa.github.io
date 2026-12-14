@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Live session · Patch or Panic?</title>
 <link rel="stylesheet" href="assets/live.css">
 </head>
@@ -68,7 +69,18 @@
   <div class="nprog"><div id="nProg"></div></div>
 </div>
 
+<div class="lock" id="lock" hidden>
+  <form id="lockForm" autocomplete="off">
+    <h1>Lecturer only</h1>
+    <p>Enter the passphrase to unlock the session.</p>
+    <input id="lockPass" type="password" placeholder="Passphrase" aria-label="Passphrase">
+    <button type="submit">Unlock</button>
+    <p class="lockmsg" id="lockMsg"></p>
+  </form>
+</div>
+
 <script src="assets/data.js"></script>
+<script src="assets/news.enc.js"></script>
 <script src="assets/live.js"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ const DOCX = (() => {
       table([mm(12), W - mm(62), mm(50)], [[th("No"), th("Full name"), th("NIM")], ...[1, 2, 3, 4, 5, 6].map((i) => ({ cells: [String(i), "", ""], h: fill }))]),
       h2("1. Advisory log"),
       small("For each announcement: Yes or No, plus the technical reason (component, version, operating system, configuration, deployment)."),
-      table([mm(16), mm(22), W - mm(38)], [[th("News"), th("Affected?"), th("Technical reason")], ...NEWS.map((n) => ({ cells: [{ t: "#" + n.n, b: true }, "Yes / No", ""], h: mm(10) }))]),
+      table([mm(16), mm(22), W - mm(38)], [[th("News"), th("Affected?"), th("Technical reason")], ...Array.from({ length: NEWS_COUNT }, (_, i) => ({ cells: [{ t: "#" + (i + 1), b: true }, "Yes / No", ""], h: mm(10) }))]),
       h2("2. Token plan"), small("Write the vulnerability ID under each token at every stage."),
       table([mm(36), ...Array(3).fill(Math.floor((W - mm(36)) / 3))], [[th("Stage"), th("Emergency (today)"), th("Urgent (24 h)"), th("Scheduled (7 days)")],
         ...["Initial assessment", "After News #1", "After News #2", "After News #3", "After News #4", "Final plan"].map((s) => ({ cells: [s, "", "", ""], h: fill }))]),
