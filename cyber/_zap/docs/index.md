@@ -68,5 +68,3 @@ http://juice-shop:3000
 Click a picture to enlarge it. You can zoom in and out, and drag it to move around.
 
 Before many steps there is a **Think first** question. Decide on an answer before you open it. Guessing wrong and finding out why teaches more than reading the answer.
-
-*Tested with ZAP 2.17.1, OWASP Juice Shop 20.5.0 and Docker Desktop on Windows 11, December 2026.*

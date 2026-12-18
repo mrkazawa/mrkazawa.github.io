@@ -1232,16 +1232,18 @@
 <span class="c1">#</span>
 <span class="c1"># 127.0.0.1 keeps both apps reachable from your own laptop only.</span>
 <span class="c1"># Do not remove it: Juice Shop is insecure on purpose.</span>
+<span class="c1">#</span>
+<span class="c1"># The versions and sha256 codes are fixed, so that everyone runs the same programs.</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zap-lab</span>
 
 <span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">juice-shop</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bkimminich/juice-shop:v20.5.0</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09</span>
 <span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:3000:3000"</span>
 
 <span class="w">  </span><span class="nt">zap</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/zaproxy/zaproxy:2.17.1</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c</span>
 <span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zap-webswing.sh</span>
 <span class="w">    </span><span class="c1"># Limits, so that a scan cannot slow your whole laptop down.</span>
 <span class="w">    </span><span class="nt">cpus</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
@@ -1270,7 +1272,7 @@
 <p>Never run a file from the internet without looking inside. Find these lines in <code>compose.yml</code>:</p>
 <ul>
 <li><code>services:</code> lists the two programs, <code>juice-shop</code> and <code>zap</code>.</li>
-<li><code>image:</code> is which program to run, with an exact version. Your results will then match this guide.</li>
+<li><code>image:</code> is which program to run. The version and the <code>sha256</code> code after it are fixed. The code is like a fingerprint: if the program were different in any way, Docker would refuse it. So everyone runs exactly the same programs.</li>
 <li><code>ports:</code> connects a <a class="term" href="../glossary/#localhost-and-port">port</a> on your laptop to the container. The <code>127.0.0.1</code> in front means "only from this laptop".</li>
 </ul>
 <div class="admonition question">
