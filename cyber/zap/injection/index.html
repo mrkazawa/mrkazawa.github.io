@@ -1118,20 +1118,9 @@
 </code></pre></div>
 <p>The <code>%</code> means "anything may come before or after". The risky way to build this query is to glue the user's text into the middle. That works well, until the user's text contains a quote.</p>
 <h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">&para;</a></h2>
-<p>Type in the box, or click an example. This runs only in this page and contacts no database.</p>
-<div class="sqldemo">
-<label for="sqldemo-input">Search for a product</label>
-<input id="sqldemo-input" type="text" value="apple" maxlength="80" spellcheck="false" autocomplete="off">
-<div class="try"><button type="button">apple</button><button type="button">apple'</button><button type="button">apple''</button><button type="button">O'Brien</button><button type="button">' OR '1'='1</button></div>
-<h4>Joined text (unsafe)</h4>
-<div class="query joined"></div>
-<p class="result joined-result" role="status"></p>
-<h4>Parameterised query (safe)</h4>
-<div class="query safe"></div>
-<p class="result">The value travels separately, so it is always text.</p>
-</div>
+<p>Type in the box, or click an example. Then click <strong>Read it like the database</strong> to see how it reads the query, one character at a time. This runs only in this page and contacts no database.</p>
+<div class="demo" data-demo="sql">This demo needs JavaScript.</div>
 
-<p>Your input is <strong>green</strong> where the database reads it as text, and <strong>red</strong> where it reads it as SQL code. Watch what one quote does.</p>
 <ol>
 <li>Why does <code>apple'</code> cause an error?</li>
 <li>Why does <code>apple''</code> not cause an error?</li>
@@ -1270,6 +1259,8 @@
       
       
         <script src="../assets/lab.js"></script>
+      
+        <script src="../assets/demos.js"></script>
       
     
   </body>

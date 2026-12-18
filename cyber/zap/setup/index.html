@@ -548,6 +548,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Download the applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-it-before-you-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read it before you run it
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1112,6 +1129,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Download the applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-it-before-you-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read it before you run it
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1187,12 +1221,41 @@
 <p>Why containers? The shop is insecure on purpose, so you do not want to install it like a normal program. A container keeps it apart from your other files, and you can throw it away at the end.</p>
 <p>Both programs are only open to your own laptop. Someone else on the campus Wi-Fi cannot reach your insecure shop.</p>
 <h2 id="download-the-applications">Download the applications<a class="headerlink" href="#download-the-applications" title="Permanent link">&para;</a></h2>
-<p>Do this part before class, because it downloads about 1.2 GB.</p>
+<p>This downloads about 1.2 GB, so use a good connection.</p>
 <ol>
 <li>Install <a href="https://docs.docker.com/get-started/get-docker/">Docker Desktop</a> (Windows or Mac) or Docker Engine with the Compose plugin (Linux). Open it and wait until it says it is running.</li>
 <li>
-<p>Make a new folder named <code>zap-lab</code> and save this file in it. The name must be exactly <code>compose.yml</code>, not <code>compose.yml.txt</code>.</p>
-<p><a class="md-button md-button--primary" download="compose.yml" href="../files/compose.yml">Download compose.yml</a></p>
+<p>Make a new folder named <code>zap-lab</code>. In it, create a file named <code>compose.yml</code> with this content:</p>
+<div class="edit highlight"><span class="filename">compose.yml</span><pre><span></span><code><span class="c1"># ZAP lab: one vulnerable shop (the target) and one scanner (ZAP).</span>
+<span class="c1"># Start:  docker compose up -d</span>
+<span class="c1"># Stop:   docker compose down</span>
+<span class="c1">#</span>
+<span class="c1"># 127.0.0.1 keeps both apps reachable from your own laptop only.</span>
+<span class="c1"># Do not remove it: Juice Shop is insecure on purpose.</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zap-lab</span>
+
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">juice-shop</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bkimminich/juice-shop:v20.5.0</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:3000:3000"</span>
+
+<span class="w">  </span><span class="nt">zap</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/zaproxy/zaproxy:2.17.1</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zap-webswing.sh</span>
+<span class="w">    </span><span class="c1"># Limits, so that a scan cannot slow your whole laptop down.</span>
+<span class="w">    </span><span class="nt">cpus</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="nt">mem_limit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3g</span>
+<span class="w">    </span><span class="nt">shm_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512mb</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:8080"</span>
+<span class="w">    </span><span class="c1"># Lets ZAP reach an app that runs on your laptop (see "Scan your own application").</span>
+<span class="w">    </span><span class="nt">extra_hosts</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"host.docker.internal:host-gateway"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">juice-shop</span>
+</code></pre></div>
+<p>You can also <a download="compose.yml" href="../files/compose.yml">download the file</a>. The name must be exactly <code>compose.yml</code>, not <code>compose.yml.txt</code>.</p>
 </li>
 <li>
 <p>Open a terminal in that folder. On Windows 11, right-click inside the folder and choose <strong>Open in Terminal</strong>.</p>
@@ -1203,14 +1266,20 @@
 </code></pre></div>
 </li>
 </ol>
-<details class="question">
-<summary>What is in compose.yml?</summary>
-<p>Open the file in a text editor and find these lines:</p>
+<h3 id="read-it-before-you-run-it">Read it before you run it<a class="headerlink" href="#read-it-before-you-run-it" title="Permanent link">&para;</a></h3>
+<p>Never run a file from the internet without looking inside. Find these lines in <code>compose.yml</code>:</p>
 <ul>
-<li><code>image:</code> is which program to run, with an exact version. Everyone in class tests the same version, so you can compare results.</li>
+<li><code>services:</code> lists the two programs, <code>juice-shop</code> and <code>zap</code>.</li>
+<li><code>image:</code> is which program to run, with an exact version. Your results will then match this guide.</li>
 <li><code>ports:</code> connects a <a class="term" href="../glossary/#localhost-and-port">port</a> on your laptop to the container. The <code>127.0.0.1</code> in front means "only from this laptop".</li>
 </ul>
-<p>You should never run a file from the internet without looking inside. This one is short, so read it.</p>
+<div class="admonition question">
+<p class="admonition-title">Think first</p>
+<p>What would change if you removed <code>127.0.0.1:</code> from the shop's port?</p>
+</div>
+<details class="success">
+<summary>Answer</summary>
+<p>Docker would open the port to the whole network. Other people on the same Wi-Fi might then be able to reach your insecure shop.</p>
 </details>
 <h2 id="start-the-lab">Start the lab<a class="headerlink" href="#start-the-lab" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1372,6 +1441,8 @@
       
       
         <script src="../assets/lab.js"></script>
+      
+        <script src="../assets/demos.js"></script>
       
     
   </body>

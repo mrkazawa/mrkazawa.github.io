@@ -52,7 +52,7 @@ Find the SQL Injection entry and compare it with the finding that you wrote in s
 docker compose down
 ```
 
-??? note "Free the disk space after the course"
+??? note "Free the disk space when you are finished"
 
     This removes both applications. You would have to download them again.
 

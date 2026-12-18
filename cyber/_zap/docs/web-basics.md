@@ -6,17 +6,18 @@ You cannot judge an alert if you do not know what the scanner is looking at. Thi
 
 When a shop searches for "apple", the browser sends a [request](glossary.md#http-request-and-response){ .term } and the server sends back a response.
 
-<ol class="flow">
-<li><strong>Browser</strong>Asks for products named "apple"</li>
-<li><strong>Web server</strong>Runs the shop's code</li>
-<li><strong>Database</strong>Finds matching rows</li>
-<li><strong>Web server</strong>Packs the answer</li>
-<li><strong>Browser</strong>Shows it</li>
-</ol>
+<div class="demo" data-demo="journey">This demo needs JavaScript.</div>
+
+Try these:
+
+1. Which requests never reach the database, and why?
+2. Send **Buy −3 books** twice, with and without the check on the server. What is the status code each time?
+
+## Inside a request
 
 The request is only text. This is what it looks like for the shop in this lab:
 
-``` { .text .out .no-copy title="Request" }
+``` { .http .out .no-copy title="Request" }
 GET /rest/products/search?q=apple HTTP/1.1
 Host: localhost:3000
 ```
@@ -29,7 +30,7 @@ Host: localhost:3000
 
 The response is text too. Here is part of the real one:
 
-``` { .text .out .no-copy title="Response" }
+``` { .http .out .no-copy title="Response" }
 HTTP/1.1 200 OK
 Access-Control-Allow-Origin: *
 X-Content-Type-Options: nosniff
@@ -43,7 +44,7 @@ The number 200 is the [status code](glossary.md#status-code){ .term }. The lines
 
 **The user controls the request.** The designer drew a search box, but nobody has to use it. You can type any address, change any parameter, and send it as often as you like.
 
-So the server cannot assume that input is polite. Everything that arrives has crossed a [trust boundary](glossary.md#trust-boundary){ .term }, from a place the developer does not control to a place they do.
+You saw this with the order for −3 books. So the server cannot assume that input is polite. Everything that arrives has crossed a [trust boundary](glossary.md#trust-boundary){ .term }, from a place the developer does not control to a place they do.
 
 <div class="quiz">
 <p>A form checks in the browser that the age is a number. Can the server trust that the age is a number?</p>

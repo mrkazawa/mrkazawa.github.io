@@ -57,13 +57,15 @@ Boxes have different colours, so you can see where each text belongs. A green bo
 docker compose version
 ```
 
-The `$>` is the prompt. It only shows where a command starts, so do not type it. The copy button leaves it out.
+The `$` is the prompt. It only shows where a command starts, so do not type it. The copy button leaves it out.
 
 A blue box is text to type into ZAP:
 
 ``` { .text .zap }
 http://juice-shop:3000
 ```
+
+Click a picture to enlarge it. You can zoom in and out, and drag it to move around.
 
 Before many steps there is a **Think first** question. Decide on an answer before you open it. Guessing wrong and finding out why teaches more than reading the answer.
 

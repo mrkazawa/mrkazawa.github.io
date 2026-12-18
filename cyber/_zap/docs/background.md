@@ -29,15 +29,7 @@ A scan can be part of an audit, but a scan report is not an audit report. The to
 
 ## The audit process
 
-<ol class="flow">
-<li><strong>Scope</strong>What may be tested?</li>
-<li><strong>Criteria</strong>Against which rules?</li>
-<li><strong>Scan</strong>What might be wrong?</li>
-<li><strong>Verify</strong>Is it true?</li>
-<li><strong>Rate</strong>How bad is it?</li>
-<li><strong>Recommend</strong>How do we fix it?</li>
-<li><strong>Retest</strong>Is it really fixed?</li>
-</ol>
+<div class="demo" data-demo="process">This demo needs JavaScript.</div>
 
 The order matters. Without a [scope](glossary.md#scope){ .term }, you may break the law. Without verification, you waste the developers' time on [false positives](glossary.md#false-positive){ .term }. Without a [retest](glossary.md#retest){ .term }, "fixed" is only a promise.
 
@@ -46,6 +38,8 @@ The order matters. Without a [scope](glossary.md#scope){ .term }, you may break 
 - A [vulnerability](glossary.md#vulnerability){ .term } is an unlocked window.
 - An [exploit](glossary.md#exploit){ .term } is somebody climbing through it.
 - The [risk](glossary.md#risk){ .term } depends on the house. An unlocked window in an empty shed matters less than one in a bank.
+
+<div class="demo" data-demo="risk">This demo needs JavaScript.</div>
 
 An auditor reports the window and the risk. There is no need to climb in and take the television to prove the point.
 

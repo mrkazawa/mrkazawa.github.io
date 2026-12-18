@@ -36,7 +36,7 @@ nav = [
 ]
 
 extra_css = ["assets/lab.css"]
-extra_javascript = ["assets/lab.js"]
+extra_javascript = ["assets/lab.js", "assets/demos.js"]
 
 [project.theme]
 language = "en"
@@ -77,5 +77,6 @@ toc = { permalink = true }
 "pymdownx.details" = {}
 "pymdownx.highlight" = {}
 "pymdownx.inlinehilite" = {}
+"pymdownx.snippets" = { base_path = ["docs"], check_paths = true }
 "pymdownx.superfences" = {}
 "pymdownx.tabbed" = { alternate_style = true }
