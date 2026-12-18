@@ -16,6 +16,10 @@ ZAP is a free, open-source scanner for web applications. It is fast and never ge
 
 **Poke.** The [active scan](glossary.md#active-scan){ .term } puts a [payload](glossary.md#payload){ .term } in each parameter and watches the reply. For SQL injection, it sends characters such as `'(` and looks for signs of trouble, for example an error.
 
+## Try a tiny scanner
+
+<div class="demo" data-demo="scanner">This demo needs JavaScript.</div>
+
 ## Why scanners make mistakes
 
 A scanner sees only the outside. If the server fails, the scanner can guess why, but it cannot look at the code. That gives two kinds of mistake:

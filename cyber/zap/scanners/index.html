@@ -454,6 +454,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#try-a-tiny-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try a tiny scanner
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#why-scanners-make-mistakes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1082,6 +1093,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#try-a-tiny-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Try a tiny scanner
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#why-scanners-make-mistakes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1143,6 +1165,9 @@
 <p><strong>Map.</strong> A <a class="term" href="../glossary/#spider">spider</a> visits the site and writes down every address and input. ZAP cannot test what it has not found, so a bad map means a bad scan.</p>
 <p><strong>Listen.</strong> ZAP sits between its browser and the shop, and sees every request and response. The <a class="term" href="../glossary/#passive-scan">passive scan</a> reads them and looks for things such as missing headers.</p>
 <p><strong>Poke.</strong> The <a class="term" href="../glossary/#active-scan">active scan</a> puts a <a class="term" href="../glossary/#payload">payload</a> in each parameter and watches the reply. For SQL injection, it sends characters such as <code>'(</code> and looks for signs of trouble, for example an error.</p>
+<h2 id="try-a-tiny-scanner">Try a tiny scanner<a class="headerlink" href="#try-a-tiny-scanner" title="Permanent link">&para;</a></h2>
+<div class="demo" data-demo="scanner">This demo needs JavaScript.</div>
+
 <h2 id="why-scanners-make-mistakes">Why scanners make mistakes<a class="headerlink" href="#why-scanners-make-mistakes" title="Permanent link">&para;</a></h2>
 <p>A scanner sees only the outside. If the server fails, the scanner can guess why, but it cannot look at the code. That gives two kinds of mistake:</p>
 <table>
@@ -1305,6 +1330,8 @@
       
       
         <script src="../assets/lab.js"></script>
+      
+        <script src="../assets/demos.js"></script>
       
     
   </body>

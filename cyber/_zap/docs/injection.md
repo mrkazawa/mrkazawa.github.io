@@ -16,21 +16,9 @@ The `%` means "anything may come before or after". The risky way to build this q
 
 ## Try it
 
-Type in the box, or click an example. This runs only in this page and contacts no database.
+Type in the box, or click an example. Then click **Read it like the database** to see how it reads the query, one character at a time. This runs only in this page and contacts no database.
 
-<div class="sqldemo">
-<label for="sqldemo-input">Search for a product</label>
-<input id="sqldemo-input" type="text" value="apple" maxlength="80" spellcheck="false" autocomplete="off">
-<div class="try"><button type="button">apple</button><button type="button">apple'</button><button type="button">apple''</button><button type="button">O'Brien</button><button type="button">' OR '1'='1</button></div>
-<h4>Joined text (unsafe)</h4>
-<div class="query joined"></div>
-<p class="result joined-result" role="status"></p>
-<h4>Parameterised query (safe)</h4>
-<div class="query safe"></div>
-<p class="result">The value travels separately, so it is always text.</p>
-</div>
-
-Your input is **green** where the database reads it as text, and **red** where it reads it as SQL code. Watch what one quote does.
+<div class="demo" data-demo="sql">This demo needs JavaScript.</div>
 
 1. Why does `apple'` cause an error?
 2. Why does `apple''` not cause an error?

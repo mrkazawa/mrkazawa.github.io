@@ -16,12 +16,16 @@ Both programs are only open to your own laptop. Someone else on the campus Wi-Fi
 
 ## Download the applications
 
-Do this part before class, because it downloads about 1.2 GB.
+This downloads about 1.2 GB, so use a good connection.
 
 1. Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) (Windows or Mac) or Docker Engine with the Compose plugin (Linux). Open it and wait until it says it is running.
-2. Make a new folder named `zap-lab` and save this file in it. The name must be exactly `compose.yml`, not `compose.yml.txt`.
+2. Make a new folder named `zap-lab`. In it, create a file named `compose.yml` with this content:
 
-    [Download compose.yml](files/compose.yml){ .md-button .md-button--primary download="compose.yml" }
+    ``` { .yaml .edit title="compose.yml" }
+    --8<-- "files/compose.yml"
+    ```
+
+    You can also [download the file](files/compose.yml){ download="compose.yml" }. The name must be exactly `compose.yml`, not `compose.yml.txt`.
 
 3. Open a terminal in that folder. On Windows 11, right-click inside the folder and choose **Open in Terminal**.
 4. Download the two applications:
@@ -30,14 +34,21 @@ Do this part before class, because it downloads about 1.2 GB.
     docker compose pull
     ```
 
-??? question "What is in compose.yml?"
+### Read it before you run it
 
-    Open the file in a text editor and find these lines:
+Never run a file from the internet without looking inside. Find these lines in `compose.yml`:
 
-    - `image:` is which program to run, with an exact version. Everyone in class tests the same version, so you can compare results.
-    - `ports:` connects a [port](glossary.md#localhost-and-port){ .term } on your laptop to the container. The `127.0.0.1` in front means "only from this laptop".
+- `services:` lists the two programs, `juice-shop` and `zap`.
+- `image:` is which program to run, with an exact version. Your results will then match this guide.
+- `ports:` connects a [port](glossary.md#localhost-and-port){ .term } on your laptop to the container. The `127.0.0.1` in front means "only from this laptop".
 
-    You should never run a file from the internet without looking inside. This one is short, so read it.
+!!! question "Think first"
+
+    What would change if you removed `127.0.0.1:` from the shop's port?
+
+??? success "Answer"
+
+    Docker would open the port to the whole network. Other people on the same Wi-Fi might then be able to reach your insecure shop.
 
 ## Start the lab
 

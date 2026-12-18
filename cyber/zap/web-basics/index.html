@@ -400,6 +400,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inside-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inside a request
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-one-idea-to-remember" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1071,6 +1082,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inside-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inside a request
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-one-idea-to-remember" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1113,17 +1135,17 @@
 <p>You cannot judge an alert if you do not know what the scanner is looking at. This page gives you just enough.</p>
 <h2 id="a-conversation-in-two-parts">A conversation in two parts<a class="headerlink" href="#a-conversation-in-two-parts" title="Permanent link">&para;</a></h2>
 <p>When a shop searches for "apple", the browser sends a <a class="term" href="../glossary/#http-request-and-response">request</a> and the server sends back a response.</p>
-<ol class="flow">
-<li><strong>Browser</strong>Asks for products named "apple"</li>
-<li><strong>Web server</strong>Runs the shop's code</li>
-<li><strong>Database</strong>Finds matching rows</li>
-<li><strong>Web server</strong>Packs the answer</li>
-<li><strong>Browser</strong>Shows it</li>
-</ol>
+<div class="demo" data-demo="journey">This demo needs JavaScript.</div>
 
+<p>Try these:</p>
+<ol>
+<li>Which requests never reach the database, and why?</li>
+<li>Send <strong>Buy −3 books</strong> twice, with and without the check on the server. What is the status code each time?</li>
+</ol>
+<h2 id="inside-a-request">Inside a request<a class="headerlink" href="#inside-a-request" title="Permanent link">&para;</a></h2>
 <p>The request is only text. This is what it looks like for the shop in this lab:</p>
-<div class="out no-copy highlight"><span class="filename">Request</span><pre><span></span><code>GET /rest/products/search?q=apple HTTP/1.1
-Host: localhost:3000
+<div class="out no-copy highlight"><span class="filename">Request</span><pre><span></span><code><span class="nf">GET</span> <span class="nn">/rest/products/search?q=apple</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">localhost:3000</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1148,16 +1170,16 @@ Host: localhost:3000
 </tbody>
 </table>
 <p>The response is text too. Here is part of the real one:</p>
-<div class="out no-copy highlight"><span class="filename">Response</span><pre><span></span><code>HTTP/1.1 200 OK
-Access-Control-Allow-Origin: *
-X-Content-Type-Options: nosniff
-X-Frame-Options: SAMEORIGIN
-Content-Type: application/json; charset=utf-8
+<div class="out no-copy highlight"><span class="filename">Response</span><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Access-Control-Allow-Origin</span><span class="o">:</span> <span class="l">*</span>
+<span class="na">X-Content-Type-Options</span><span class="o">:</span> <span class="l">nosniff</span>
+<span class="na">X-Frame-Options</span><span class="o">:</span> <span class="l">SAMEORIGIN</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json; charset=utf-8</span>
 </code></pre></div>
 <p>The number 200 is the <a class="term" href="../glossary/#status-code">status code</a>. The lines below it are <a class="term" href="../glossary/#http-header">headers</a>. Some of them, such as <code>X-Frame-Options</code>, tell the browser to switch on a protection.</p>
 <h2 id="the-one-idea-to-remember">The one idea to remember<a class="headerlink" href="#the-one-idea-to-remember" title="Permanent link">&para;</a></h2>
 <p><strong>The user controls the request.</strong> The designer drew a search box, but nobody has to use it. You can type any address, change any parameter, and send it as often as you like.</p>
-<p>So the server cannot assume that input is polite. Everything that arrives has crossed a <a class="term" href="../glossary/#trust-boundary">trust boundary</a>, from a place the developer does not control to a place they do.</p>
+<p>You saw this with the order for −3 books. So the server cannot assume that input is polite. Everything that arrives has crossed a <a class="term" href="../glossary/#trust-boundary">trust boundary</a>, from a place the developer does not control to a place they do.</p>
 <div class="quiz">
 <p>A form checks in the browser that the age is a number. Can the server trust that the age is a number?</p>
 <button type="button" data-why="The check runs on the user's side of the trust boundary. The user can skip the form and send any text directly.">Yes, the form already checked it</button>
@@ -1286,6 +1308,8 @@ Content-Type: application/json; charset=utf-8
       
       
         <script src="../assets/lab.js"></script>
+      
+        <script src="../assets/demos.js"></script>
       
     
   </body>
