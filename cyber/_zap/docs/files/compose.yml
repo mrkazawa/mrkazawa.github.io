@@ -21,7 +21,7 @@ services:
     shm_size: 512mb
     ports:
       - "127.0.0.1:8080:8080"
-    # Lets ZAP reach an app that runs on your laptop (Part 9 of the lab).
+    # Lets ZAP reach an app that runs on your laptop (see "Scan your own application").
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

@@ -1,38 +1,70 @@
 # Security audit lab with ZAP
 
-Audit a deliberately vulnerable web shop on your own laptop. You will set a scope, scan, prove one finding by hand, rate it, fix it, and test it again.
+You will audit a web shop that is insecure on purpose, on your own laptop. ZAP, a security scanner, does the searching. You do the thinking: what is the rule, is this problem real, how bad is it, and how do we fix it?
 
-[Set up the lab](setup.md){ .md-button .md-button--primary }
-[Start with step 1](lab/scope.md){ .md-button }
+[Start with the ideas](background.md){ .md-button .md-button--primary }
+[Set up the lab](setup.md){ .md-button }
 
 !!! danger "Only scan systems you own, or have written permission to test"
 
     An active scan sends real attacks. Doing that to someone else's website, including the university's, can be a crime (in Indonesia, see Article 30 of UU ITE), even if nothing breaks. Everything in this lab stays on your laptop.
 
-## What you need
+## What you will be able to do
 
-- A laptop with about 8 GB of memory and 6 GB of free disk space
-- Docker
-- A browser
+- Explain how an audit differs from a scan and from a [penetration test](glossary.md#penetration-test){ .term }
+- Explain why injection happens, not only that it happens
+- Decide whether a scanner's alert is real, and prove it
+- Rate a problem and defend your rating
+- Write a finding that a developer can fix and a manager can understand
 
-Do the [setup](setup.md) before class, because it downloads about 1.2 GB.
+## Learn the ideas
 
-## The plan
+<div class="cards" markdown>
+[**What a security audit is** Rules, evidence and the audit process](background.md){ .card .violet }
+[**How web applications work** Requests, responses and why input is dangerous](web-basics.md){ .card .violet }
+[**How injection works** Try it in the page and see the query change](injection.md){ .card .violet }
+[**How scanners work** What ZAP can find, and what it cannot](scanners.md){ .card .violet }
+</div>
 
-The whole lab takes about one hour.
+## Do the lab
 
-| Part | What you do | Time |
-| --- | --- | --- |
-| [Background](background.md) | Learn what an audit is, and what a scanner can and cannot do | 10 min |
-| [Set up the lab](setup.md) | Start the shop and ZAP | 5 min, plus the download |
-| [1. Set the scope](lab/scope.md) | Tell ZAP what it may touch | 5 min |
-| [2. Crawl the shop](lab/crawl.md) | Map the shop and read the first alerts | 10 min |
-| [3. Run an active scan](lab/active-scan.md) | Send test attacks | 5 min |
-| [4. Verify the findings](lab/verify.md) | Prove one finding, and dismiss another | 10 min |
-| [5. Rate and write](lab/write.md) | Turn an alert into an audit finding | 5 min |
-| [6. Fix and retest](lab/fix.md) | Patch one line and test again | 5 min |
-| [7. Report and clean up](lab/report.md) | Save the ZAP report, stop the lab | 5 min |
+<div class="cards" markdown>
+[**Set up the lab** Start the shop and ZAP](setup.md){ .card .teal }
+[**1. Set the scope** Decide what may be tested](lab/scope.md){ .card .rose }
+[**2. Crawl the shop** Map it and read the first alerts](lab/crawl.md){ .card .rose }
+[**3. Run an active scan** Send test attacks](lab/active-scan.md){ .card .rose }
+[**4. Verify the findings** Separate facts from suspicions](lab/verify.md){ .card .rose }
+[**5. Rate and write** Turn an alert into a finding](lab/write.md){ .card .rose }
+[**6. Fix and retest** Remove the cause and prove it](lab/fix.md){ .card .rose }
+[**7. Report and clean up** Save your work](lab/report.md){ .card .rose }
+</div>
 
-Afterwards, [scan your own application](own-app.md) and do the [assignment](assignment.md). If you get stuck, see [Fix problems](troubleshooting.md).
+## Work on your own
 
-Tested with ZAP 2.17.1, OWASP Juice Shop 20.5.0 and Docker Desktop on Windows 11, December 2026.
+<div class="cards" markdown>
+[**Investigate more alerts** Three cases without instructions](investigate.md){ .card .amber }
+[**Scan your own application** Use the same method on your project](own-app.md){ .card .amber }
+[**Assignment** Write a short audit report](assignment.md){ .card .amber }
+</div>
+
+## How to read these pages
+
+Words with a small question mark, like [vulnerability](glossary.md#vulnerability){ .term }, open a short explanation. All of them are in the [glossary](glossary.md).
+
+Boxes have different colours, so you can see where each text belongs. A green box is a command for your terminal:
+
+``` { .text .cmd }
+docker compose version
+```
+
+The `$>` is the prompt. It only shows where a command starts, so do not type it. The copy button leaves it out.
+
+A blue box is text to type into ZAP:
+
+``` { .text .zap }
+http://juice-shop:3000
+```
+
+Before many steps there is a **Think first** question. Decide on an answer before you open it. Guessing wrong and finding out why teaches more than reading the answer.
+
+*Tested with ZAP 2.17.1, OWASP Juice Shop 20.5.0 and Docker Desktop on Windows 11, December 2026.*
