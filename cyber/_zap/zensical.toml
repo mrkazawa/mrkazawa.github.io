@@ -1,16 +1,22 @@
 # To build: see README.md.
 [project]
 site_name = "Security Audit Lab with ZAP"
-site_description = "A one-hour lab: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest."
+site_description = "Learn web security auditing by doing it: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest."
 site_author = "Yustus Eko Oktian"
 site_url = "https://mrkazawa.github.io/cyber/zap/"
 copyright = "For authorised, educational use only. Scan only systems you own or have written permission to test."
 
 nav = [
   { "Overview" = "index.md" },
-  { "Before class" = [
-    { "Background" = "background.md" },
+  { "Learn the ideas" = [
+    { "What a security audit is" = "background.md" },
+    { "How web applications work" = "web-basics.md" },
+    { "How injection works" = "injection.md" },
+    { "How scanners work" = "scanners.md" },
+  ] },
+  { "Get ready" = [
     { "Set up the lab" = "setup.md" },
+    { "Fix problems" = "troubleshooting.md" },
   ] },
   { "The lab" = [
     { "1. Set the scope" = "lab/scope.md" },
@@ -21,14 +27,16 @@ nav = [
     { "6. Fix and retest" = "lab/fix.md" },
     { "7. Report and clean up" = "lab/report.md" },
   ] },
-  { "After the lab" = [
+  { "On your own" = [
+    { "Investigate more alerts" = "investigate.md" },
     { "Scan your own application" = "own-app.md" },
     { "Assignment" = "assignment.md" },
   ] },
-  { "Fix problems" = "troubleshooting.md" },
+  { "Glossary" = "glossary.md" },
 ]
 
 extra_css = ["assets/lab.css"]
+extra_javascript = ["assets/lab.js"]
 
 [project.theme]
 language = "en"

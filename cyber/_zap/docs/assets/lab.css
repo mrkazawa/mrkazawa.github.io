@@ -1,2 +1,136 @@
-/* Wrap long code lines, so that nothing is hidden. */
+/* Colours: one set for light mode, one for dark mode. */
+:root {
+  --lab-violet: #6d28d9; --lab-blue: #1d4ed8; --lab-teal: #0f766e; --lab-green: #15803d;
+  --lab-amber: #b45309; --lab-rose: #be123c;
+  --lab-tint: 9%;
+}
+[data-md-color-scheme="slate"] {
+  --lab-violet: #c4b5fd; --lab-blue: #93c5fd; --lab-teal: #5eead4; --lab-green: #86efac;
+  --lab-amber: #fcd34d; --lab-rose: #fda4af;
+  --lab-tint: 15%;
+}
+
+/* Header: search and theme button at the far right. */
+.md-header__source:not(:has(*)) { display: none; }
+.md-header { background: linear-gradient(90deg, #4338ca, #7c3aed 55%, #be185d); color: #fff; }
+.md-header .md-header__button, .md-header .md-header__title { color: #fff; }
+.md-header .md-search__button, .md-header .md-search__button:hover { background: rgb(255 255 255 / 0.2); color: #fff; }
+.md-header .md-search__button::before { background-color: #fff; }
+.md-header .md-search__button::after { background: rgb(0 0 0 / 0.3); color: #fff; }
+
+/* Headings */
+.md-typeset h1 { color: var(--lab-violet); font-weight: 800; }
+.md-typeset h1::after { content: ""; display: block; width: 5rem; height: 0.25rem; margin-top: 0.5rem; border-radius: 1rem; background: linear-gradient(90deg, #4338ca, #7c3aed, #db2777); }
+.md-typeset h2 { color: var(--lab-blue); }
+.md-typeset h3 { color: var(--lab-teal); }
+.md-typeset ol > li::marker { color: var(--lab-rose); font-weight: 700; }
+.md-typeset ul > li::marker { color: var(--lab-violet); }
+.md-typeset :not(pre) > code { color: var(--lab-rose); }
+.md-typeset a:not(.md-button) > code { color: inherit; }
+.md-typeset table:not([class]) th { background: color-mix(in srgb, var(--lab-violet) 16%, transparent); color: var(--lab-violet); }
+
+/* Sidebar: one colour for each group. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link { color: var(--group); font-weight: 700; }
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(2) { --group: var(--lab-violet); }
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(3) { --group: var(--lab-teal); }
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(4) { --group: var(--lab-rose); }
+  .md-nav--primary > .md-nav__list > .md-nav__item:nth-child(5) { --group: var(--lab-amber); }
+}
+
+/* Code blocks: each kind has its own colour and label. */
 .md-typeset pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.md-typeset .cmd, .md-typeset .zap, .md-typeset .edit, .md-typeset .out { border-radius: 0.4rem; overflow: hidden; border: 1px solid var(--kind); border-left-width: 0.25rem; }
+.md-typeset .cmd::before, .md-typeset .zap::before, .md-typeset .edit::before, .md-typeset .out::before { display: block; padding: 0.15rem 0.8rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.03em; color: var(--kind-label, #fff); background: var(--kind); }
+.md-typeset .cmd pre, .md-typeset .zap pre, .md-typeset .edit pre, .md-typeset .out pre { margin: 0; }
+.md-typeset .cmd pre > code, .md-typeset .zap pre > code, .md-typeset .edit pre > code, .md-typeset .out pre > code { border-radius: 0; }
+
+.md-typeset .cmd { --kind: #15803d; }
+.md-typeset .cmd::before { content: "Terminal: run this command"; }
+.md-typeset .cmd pre > code { background: #0b1f14; color: #a7f3d0; font-weight: 600; }
+/* The prompt is drawn here, so the copy button never copies it. */
+.md-typeset .cmd pre > code::before { content: "$> "; color: #fbbf24; user-select: none; -webkit-user-select: none; }
+.md-typeset .cmd .md-code__button { color: #a7f3d0; }
+
+.md-typeset .zap { --kind: #1d4ed8; }
+.md-typeset .zap::before { content: "ZAP: type this"; }
+.md-typeset .zap pre > code { background: color-mix(in srgb, #3b82f6 var(--lab-tint), var(--md-default-bg-color)); color: var(--lab-blue); }
+
+.md-typeset .edit { --kind: #7e22ce; }
+.md-typeset .edit::before { content: "Code"; }
+
+.md-typeset .out { --kind: #64748b; }
+.md-typeset .out::before { content: "Output: what you get back"; }
+.md-typeset .out pre > code { background: color-mix(in srgb, #64748b var(--lab-tint), var(--md-default-bg-color)); }
+
+/* Words with a pop-up explanation */
+.md-typeset a.term { color: var(--lab-teal); text-decoration: underline dotted 2px; text-underline-offset: 0.2em; cursor: help; }
+.md-typeset a.term::after { content: "?"; display: inline-block; margin-left: 0.2em; width: 1.25em; height: 1.25em; line-height: 1.25em; font-size: 0.62em; font-weight: 700; text-align: center; vertical-align: super; border-radius: 50%; color: var(--md-default-bg-color); background: var(--lab-teal); }
+.md-typeset a.term:hover { background: color-mix(in srgb, var(--lab-teal) 15%, transparent); }
+
+dialog.lab-modal { width: min(34rem, calc(100vw - 2rem)); max-height: min(80vh, 40rem); padding: 0; border: 0; border-radius: 0.7rem; overflow: hidden; color: var(--md-typeset-color); background: var(--md-default-bg-color); box-shadow: 0 1rem 4rem rgb(0 0 0 / 0.45); }
+dialog.lab-modal[open] { display: flex; flex-direction: column; }
+dialog.lab-modal::backdrop { background: rgb(15 10 40 / 0.6); }
+.lab-modal__head { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; color: #fff; background: linear-gradient(90deg, #4338ca, #7c3aed 60%, #be185d); }
+.lab-modal__head h2 { flex: 1; margin: 0; font-size: 1rem; color: #fff; }
+.lab-modal__head button { font: 600 0.7rem var(--md-text-font-family, sans-serif); color: #fff; background: rgb(255 255 255 / 0.2); border-radius: 0.3rem; padding: 0.35rem 0.6rem; cursor: pointer; }
+.lab-modal__head button:hover { background: rgb(255 255 255 / 0.35); }
+.lab-modal__body { padding: 0.2rem 1rem 0.6rem; overflow-y: auto; }
+.lab-modal__foot { padding: 0.5rem 1rem; font-size: 0.7rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+
+/* Overview cards */
+.md-typeset .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.7rem; margin: 1rem 0; }
+.md-typeset .cards > p { display: contents; }
+.md-typeset a.card { display: block; padding: 0.8rem 0.9rem; border-radius: 0.6rem; color: var(--md-typeset-color); background: color-mix(in srgb, var(--c) var(--lab-tint), transparent); border-top: 0.25rem solid var(--c); }
+.md-typeset a.card strong { display: block; color: var(--c); }
+.md-typeset a.card:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.card.violet { --c: var(--lab-violet); } .card.blue { --c: var(--lab-blue); } .card.teal { --c: var(--lab-teal); }
+.card.green { --c: var(--lab-green); } .card.amber { --c: var(--lab-amber); } .card.rose { --c: var(--lab-rose); }
+
+/* Flow diagrams */
+.md-typeset ol.flow { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; list-style: none; margin: 1rem 0; padding: 0; }
+.md-typeset ol.flow > li { position: relative; flex: 1 1 7rem; margin: 0; padding: 0.6rem 0.7rem; border-radius: 0.5rem; font-size: 0.72rem; background: color-mix(in srgb, var(--lab-blue) var(--lab-tint), transparent); border: 1px solid var(--lab-blue); }
+.md-typeset ol.flow > li strong { display: block; color: var(--lab-blue); }
+.md-typeset ol.flow > li:not(:last-child)::after { content: "→"; position: absolute; right: -1.25rem; top: 50%; transform: translateY(-50%); font-size: 1rem; color: var(--lab-rose); }
+
+/* Quick checks */
+.md-typeset .quiz { margin: 1.2rem 0; padding: 0.8rem 1rem 1rem; border-radius: 0.6rem; border: 1px solid var(--lab-amber); background: color-mix(in srgb, var(--lab-amber) var(--lab-tint), transparent); }
+.md-typeset .quiz::before { content: "Check yourself"; font-size: 0.65rem; font-weight: 700; color: var(--lab-amber); }
+.md-typeset .quiz p { margin: 0.2rem 0 0.6rem; font-weight: 600; }
+.md-typeset .quiz button { display: block; width: 100%; margin: 0.35rem 0; padding: 0.5rem 0.8rem; text-align: left; font-size: 0.75rem; border-radius: 0.4rem; border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-typeset-color); cursor: pointer; }
+.md-typeset .quiz button:hover { border-color: var(--lab-amber); }
+.md-typeset .quiz button.right { border-color: var(--lab-green); box-shadow: inset 0.25rem 0 0 var(--lab-green); }
+.md-typeset .quiz button.wrong { border-color: var(--lab-rose); box-shadow: inset 0.25rem 0 0 var(--lab-rose); }
+.md-typeset .quiz .why { margin: 0.6rem 0 0; font-weight: 400; font-size: 0.75rem; }
+
+/* SQL demo */
+.md-typeset .sqldemo { margin: 1.2rem 0; padding: 1rem; border-radius: 0.6rem; border: 1px solid var(--lab-violet); background: color-mix(in srgb, var(--lab-violet) var(--lab-tint), transparent); }
+.md-typeset .sqldemo label { display: block; font-weight: 700; color: var(--lab-violet); }
+.md-typeset .sqldemo input { width: 100%; margin: 0.4rem 0; padding: 0.5rem 0.7rem; font: 600 0.8rem var(--md-code-font-family, monospace); border-radius: 0.4rem; border: 2px solid var(--lab-violet); background: var(--md-default-bg-color); color: var(--md-typeset-color); }
+.md-typeset .sqldemo .try button { margin: 0 0.3rem 0.3rem 0; padding: 0.2rem 0.6rem; font: 600 0.7rem var(--md-code-font-family, monospace); border-radius: 1rem; border: 1px solid var(--lab-violet); color: var(--lab-violet); cursor: pointer; }
+.md-typeset .sqldemo h4 { margin: 0.8rem 0 0.3rem; }
+.md-typeset .sqldemo .query { padding: 0.6rem 0.7rem; border-radius: 0.4rem; font: 0.75rem/1.7 var(--md-code-font-family, monospace); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--md-default-bg-color); }
+.md-typeset .sqldemo .user { font-weight: 700; padding: 0.1em 0; }
+.md-typeset .sqldemo .astext { color: #14532d; background: #bbf7d0; }
+.md-typeset .sqldemo .ascode { color: #fff; background: #be123c; }
+.md-typeset .sqldemo .result { margin: 0.4rem 0 0; font-size: 0.75rem; font-weight: 600; }
+@media print { .lab-modal { display: none; } }
+
+/* Goal of each lab step */
+.md-typeset .goal { margin: 1rem 0 1.5rem; padding: 0.1rem 1rem; border-radius: 0.6rem; border-left: 0.3rem solid var(--lab-teal); background: color-mix(in srgb, var(--lab-teal) var(--lab-tint), transparent); }
+.md-typeset .goal strong { color: var(--lab-teal); }
+
+/* Use the full window width, so search and theme reach the right edge. */
+.md-header__inner.md-grid { max-width: none; padding: 0 1rem; }
+.md-typeset a.card, .md-typeset a.card:hover { text-decoration: none; }
+
+/* A block with its own title shows that title in the coloured bar. */
+.md-typeset .highlight:is(.cmd, .zap, .edit, .out):has(> .filename)::before { display: none; }
+.md-typeset .highlight:is(.cmd, .zap, .edit, .out) > .filename { display: block; margin: 0; padding: 0.15rem 0.8rem; border: 0; border-radius: 0; font-size: 0.6rem; font-weight: 700; color: #fff; background: var(--kind); }
+
+/* Flow diagrams go down the page on a phone. */
+@media screen and (max-width: 44.98em) {
+  .md-typeset ol.flow { flex-direction: column; gap: 1.5rem; }
+  .md-typeset ol.flow > li { flex: none; }
+  .md-typeset ol.flow > li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -1.45rem; transform: translateX(50%); }
+}

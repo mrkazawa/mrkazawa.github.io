@@ -1,8 +1,22 @@
 # Set up the lab
 
+## What you are building
+
+Two programs run on your laptop, each in its own [container](glossary.md#container){ .term }:
+
+<ol class="flow">
+<li><strong>Your browser</strong>Shows you both programs</li>
+<li><strong>ZAP</strong>The scanner, on port 8080</li>
+<li><strong>Juice Shop</strong>The target, on port 3000</li>
+</ol>
+
+Why containers? The shop is insecure on purpose, so you do not want to install it like a normal program. A container keeps it apart from your other files, and you can throw it away at the end.
+
+Both programs are only open to your own laptop. Someone else on the campus Wi-Fi cannot reach your insecure shop.
+
 ## Download the applications
 
-Do this part before class. It downloads about 1.2 GB.
+Do this part before class, because it downloads about 1.2 GB.
 
 1. Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) (Windows or Mac) or Docker Engine with the Compose plugin (Linux). Open it and wait until it says it is running.
 2. Make a new folder named `zap-lab` and save this file in it. The name must be exactly `compose.yml`, not `compose.yml.txt`.
@@ -12,26 +26,37 @@ Do this part before class. It downloads about 1.2 GB.
 3. Open a terminal in that folder. On Windows 11, right-click inside the folder and choose **Open in Terminal**.
 4. Download the two applications:
 
-    ```
+    ``` { .text .cmd }
     docker compose pull
     ```
+
+??? question "What is in compose.yml?"
+
+    Open the file in a text editor and find these lines:
+
+    - `image:` is which program to run, with an exact version. Everyone in class tests the same version, so you can compare results.
+    - `ports:` connects a [port](glossary.md#localhost-and-port){ .term } on your laptop to the container. The `127.0.0.1` in front means "only from this laptop".
+
+    You should never run a file from the internet without looking inside. This one is short, so read it.
 
 ## Start the lab
 
 1. In the same terminal, run:
 
-    ```
+    ``` { .text .cmd }
     docker compose up -d
     ```
 
-2. Wait about 15 seconds, then open both addresses:
+    `up` starts everything in the file. `-d` keeps it running in the background, so you can keep using the terminal.
+
+2. Open both addresses. If a page does not load yet, wait a little and reload it.
 
     - The shop: <http://localhost:3000>
     - ZAP: <http://localhost:8080/zap>
 
-    ZAP is a desktop program shown inside your browser. Its window takes about 30 seconds to appear.
+    ZAP is a desktop program shown inside your browser, so its window needs a moment to appear.
 
-3. ZAP asks if you want to persist the session. Choose **No, I do not want to persist this session at this moment in time**, then click **Start**.
+3. ZAP asks if you want to persist the session, which means saving it to disk. Choose **No, I do not want to persist this session at this moment in time**, then click **Start**. You will export a report at the end instead.
 
     ![ZAP start window asking whether to persist the session](img/start.jpg){ width="750" }
 
@@ -42,12 +67,26 @@ Do this part before class. It downloads about 1.2 GB.
 
 ![ZAP main window, with the Sites tree at the left, requests at the right and tabs at the bottom](img/main.jpg)
 
-- **Left:** the sites ZAP knows.
-- **Right:** details of a request.
-- **Bottom:** results, such as Alerts.
+- **Left:** the sites ZAP knows. This is its map.
+- **Right:** the [request and the response](glossary.md#http-request-and-response){ .term }. This is where you find proof.
+- **Bottom:** results, such as Alerts. These are its suspicions.
 
-!!! note "The shop has two addresses"
+## The shop has two addresses
 
-    In your own browser it is `http://localhost:3000`. Inside ZAP it is `http://juice-shop:3000`, because ZAP runs in its own container, where `localhost` means ZAP itself.
+In your own browser, the shop is `http://localhost:3000`. Inside ZAP, it is `http://juice-shop:3000`.
+
+!!! question "Think first"
+
+    Why can ZAP not use `localhost:3000`?
+
+??? success "Answer"
+
+    `localhost` always means "this same computer". ZAP runs in its own container, which behaves like a separate computer. For ZAP, `localhost` is ZAP itself, and there is no shop there. Docker lets the containers find each other by name, so ZAP uses the name `juice-shop`.
+
+## Look at the target as a user
+
+Before you test a system, learn what it is for. Use the shop for a moment: search for a product, open one, and look at the login page.
+
+Write down three places where the shop accepts input from you. Keep the list. You will compare it with what ZAP finds.
 
 Something not working? See [Fix problems](troubleshooting.md).

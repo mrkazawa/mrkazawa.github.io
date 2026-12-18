@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A one-hour lab: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest.">
+        <meta name="description" content="Learn web security auditing by doing it: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest.">
       
       
         <meta name="author" content="Yustus Eko Oktian">
@@ -273,7 +273,7 @@
   <span class="md-ellipsis">
     
   
-  Before class
+  Learn the ideas
 
     
   </span>
@@ -289,7 +289,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Before class
+  Learn the ideas
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -308,7 +308,7 @@
   <span class="md-ellipsis">
     
   
-  Background
+  What a security audit is
 
     
   </span>
@@ -328,6 +328,146 @@
   
   
     <li class="md-nav__item">
+      <a href="../../web-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How web applications work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How injection works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scanners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How scanners work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get ready
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get ready
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../setup/" class="md-nav__link">
         
   
@@ -336,6 +476,33 @@
     
   
   Set up the lab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fix problems
 
     
   </span>
@@ -378,10 +545,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -399,8 +566,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_3">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -479,6 +646,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Run an active scan
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -494,6 +678,59 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-do-attacks-enter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where do attacks enter?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-the-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start the scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-at-what-you-just-did" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Look at what you just did
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -636,17 +873,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-  After the lab
+  On your own
 
     
   </span>
@@ -657,15 +894,42 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
   
-  After the lab
+  On your own
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../investigate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Investigate more alerts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -736,14 +1000,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../troubleshooting/" class="md-nav__link">
+      <a href="../../glossary/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Fix problems
+  Glossary
 
     
   </span>
@@ -772,6 +1036,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -783,6 +1052,47 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#where-do-attacks-enter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where do attacks enter?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-the-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start the scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-at-what-you-just-did" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Look at what you just did
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -800,7 +1110,28 @@
 
 
 <h1 id="3-run-an-active-scan">3. Run an active scan<a class="headerlink" href="#3-run-an-active-scan" title="Permanent link">&para;</a></h1>
-<p>In the tree, open <strong>Sites → http://juice-shop:3000 → rest → products</strong>. The entry <code>GET:search(q)</code> is the product search, and <code>q</code> is text that the user types. Places that accept input are where attacks enter, so you will scan the <code>rest</code> folder.</p>
+<div class="goal">
+<p><strong>You will learn</strong> how a scanner looks for weaknesses, and how to choose where to aim it.</p>
+</div>
+<h2 id="where-do-attacks-enter">Where do attacks enter?<a class="headerlink" href="#where-do-attacks-enter" title="Permanent link">&para;</a></h2>
+<p>Attacks enter where the application accepts input. In the tree, open <strong>Sites → http://juice-shop:3000 → rest → products</strong>. The entry <code>GET:search(q)</code> is the product search, and <code>q</code> is a <a class="term" href="../../glossary/#parameter">parameter</a>: text that the user types.</p>
+<p>An <a class="term" href="../../glossary/#active-scan">active scan</a> takes each parameter and replaces its value with a <a class="term" href="../../glossary/#payload">payload</a>. Then it compares the reply with a normal one:</p>
+<ol class="flow">
+<li><strong>Normal</strong><code>q=apple</code> gives a list</li>
+<li><strong>Attack</strong><code>q='(</code> is sent</li>
+<li><strong>Compare</strong>Is there an error, a delay, or different content?</li>
+<li><strong>Suspect</strong>An alert, if it looks wrong</li>
+</ol>
+
+<div class="admonition question">
+<p class="admonition-title">Think first</p>
+<p>You could scan the whole shop, but here you scan only the <code>rest</code> folder, which holds part of the shop's <a class="term" href="../../glossary/#api">API</a>. What do you gain and what do you lose?</p>
+</div>
+<details class="success">
+<summary>Answer</summary>
+<p>You gain speed, and you cause less trouble for the target. You aim at the place where data goes in and out. You lose coverage: problems in other folders stay unknown. An auditor may make this choice, but must write it down.</p>
+</details>
+<h2 id="start-the-scan">Start the scan<a class="headerlink" href="#start-the-scan" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <strong>Tools → Active Scan…</strong></li>
 <li>
@@ -808,7 +1139,7 @@
 <p><img alt="Select Node window showing the folders of the shop, including rest" src="../../img/node.jpg" width="662" /></p>
 </li>
 <li>
-<p>Check that <strong>Starting Point</strong> says <code>http://juice-shop:3000/rest</code> and that <strong>Recurse</strong> is ticked.</p>
+<p>Check that <strong>Starting Point</strong> says <code>http://juice-shop:3000/rest</code> and that <strong>Recurse</strong> is ticked. Recurse means "and everything below it".</p>
 <p><img alt="Active Scan window with the rest folder as starting point" src="../../img/active.jpg" width="662" /></p>
 </li>
 <li>
@@ -817,10 +1148,23 @@
 </ol>
 <div class="admonition success">
 <p class="admonition-title">You should see</p>
-<p>The bar jumps to about 35% and then stays there for almost a minute. This is normal: one test opens real browsers and is slow. The whole scan takes a little over a minute and sends about 670 requests.</p>
+<p>The bar jumps to about 35% and then stays there for a while. This is normal: one test opens real browsers and is slow. The whole scan sends about 670 requests.</p>
 <p>The Alerts tab now has a new one with a red flag: <strong>SQL Injection</strong>.</p>
 </div>
 <p><img alt="Active scan at 35 percent with one new alert" src="../../img/progress.jpg" /></p>
+<h2 id="look-at-what-you-just-did">Look at what you just did<a class="headerlink" href="#look-at-what-you-just-did" title="Permanent link">&para;</a></h2>
+<p>The scan sent hundreds of strange requests to a handful of addresses. Think about what that means:</p>
+<ul>
+<li><strong>For the owner:</strong> a scan is loud. It fills log files, and a monitoring system would raise an alarm. That is one reason to agree on a time first.</li>
+<li><strong>For the data:</strong> if one of those requests had been "add a review", the shop could now hold hundreds of junk reviews.</li>
+<li><strong>For you:</strong> this is the part that needs permission.</li>
+</ul>
+<div class="quiz">
+<p>The scan has finished with one High alert. What do you know for certain?</p>
+<button type="button" data-why="Not yet. ZAP saw a reaction that often means SQL injection, but it cannot see the code.">The shop has an SQL injection problem</button>
+<button type="button" data-why="It found nothing else in this folder, with these tests. That is not the same as nothing being there.">The shop has exactly one serious problem</button>
+<button type="button" data-ok data-why="That is all a scan gives you: a good place to look. Next, you check it yourself.">The shop reacted to a test in a suspicious way</button>
+</div>
 
 
 
@@ -933,6 +1277,8 @@
     
       <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
       
+      
+        <script src="../../assets/lab.js"></script>
       
     
   </body>

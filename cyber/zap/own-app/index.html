@@ -8,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A one-hour lab: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest.">
+        <meta name="description" content="Learn web security auditing by doing it: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest.">
       
       
         <meta name="author" content="Yustus Eko Oktian">
@@ -19,7 +19,7 @@
       
       
       
-        <link rel="prev" href="../lab/report/">
+        <link rel="prev" href="../investigate/">
       
       
         <link rel="next" href="../assignment/">
@@ -273,7 +273,7 @@
   <span class="md-ellipsis">
     
   
-  Before class
+  Learn the ideas
 
     
   </span>
@@ -289,7 +289,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Before class
+  Learn the ideas
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -308,7 +308,7 @@
   <span class="md-ellipsis">
     
   
-  Background
+  What a security audit is
 
     
   </span>
@@ -328,14 +328,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../setup/" class="md-nav__link">
+      <a href="../web-basics/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Set up the lab
+  How web applications work
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How injection works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scanners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How scanners work
 
     
   </span>
@@ -386,7 +440,7 @@
   <span class="md-ellipsis">
     
   
-  The lab
+  Get ready
 
     
   </span>
@@ -399,6 +453,119 @@
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
             <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get ready
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up the lab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fix problems
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The lab
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -626,17 +793,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-  After the lab
+  On your own
 
     
   </span>
@@ -647,15 +814,42 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_4">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
               <span class="md-nav__icon md-icon"></span>
               
   
-  After the lab
+  On your own
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../investigate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Investigate more alerts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -723,10 +917,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-zap-will-miss" class="md-nav__link">
+  <a href="#plan-before-you-scan" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What ZAP will miss
+        Plan before you scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run it
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-what-zap-will-miss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test what ZAP will miss
       </span>
     </span>
   </a>
@@ -784,14 +1000,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../troubleshooting/" class="md-nav__link">
+      <a href="../glossary/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Fix problems
+  Glossary
 
     
   </span>
@@ -844,10 +1060,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-zap-will-miss" class="md-nav__link">
+  <a href="#plan-before-you-scan" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What ZAP will miss
+        Plan before you scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run it
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-what-zap-will-miss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Test what ZAP will miss
       </span>
     </span>
   </a>
@@ -872,17 +1110,31 @@
 
 
 <h1 id="scan-your-own-application">Scan your own application<a class="headerlink" href="#scan-your-own-application" title="Permanent link">&para;</a></h1>
-<p>You can use the same steps on a web project of your own that runs on your laptop.</p>
+<p>You can use the same method on a web project of your own that runs on your laptop. This is where you learn the most, because you know how the code is supposed to behave.</p>
 <div class="admonition warning">
 <p class="admonition-title">Use a test copy</p>
-<p>Use made-up data, and make a backup. An active scan submits forms, so it can create junk records or delete data.</p>
+<p>Use made-up data, and make a backup. An <a class="term" href="../glossary/#active-scan">active scan</a> submits forms, so it can create junk records or delete data.</p>
 </div>
+<h2 id="plan-before-you-scan">Plan before you scan<a class="headerlink" href="#plan-before-you-scan" title="Permanent link">&para;</a></h2>
+<p>Answer these on paper first:</p>
+<ol>
+<li>What is the most valuable data in your application?</li>
+<li>Where does it accept input? Include addresses and hidden fields, not only forms.</li>
+<li>Who is allowed to do what?</li>
+<li>Where do you expect a problem?</li>
+</ol>
+<p>Afterwards, compare your guesses with the results. Both the surprises and the wrong guesses are useful.</p>
+<h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Start your project and note its port, for example 5000.</li>
-<li>In ZAP, use <code>host.docker.internal</code> instead of <code>localhost</code>. With port 5000, the address is <code>http://host.docker.internal:5000</code>.</li>
+<li>
+<p>In ZAP, use <code>host.docker.internal</code> instead of <code>localhost</code>. With port 5000, the address is:</p>
+<div class="zap highlight"><pre><span></span><code>http://host.docker.internal:5000
+</code></pre></div>
+</li>
 <li>
 <p>Set the scope as in <a href="../lab/scope/">step 1</a>, with this pattern:</p>
-<div class="highlight"><pre><span></span><code>http://host.docker.internal:5000.*
+<div class="zap highlight"><pre><span></span><code>http://host.docker.internal:5000.*
 </code></pre></div>
 </li>
 <li>
@@ -893,12 +1145,14 @@
 <summary>ZAP cannot reach my project</summary>
 <p>Some frameworks only accept requests for <code>localhost</code>. Allow the name <code>host.docker.internal</code> in your development settings: <code>ALLOWED_HOSTS</code> in Django, or <code>server.allowedHosts</code> in Vite. On Linux, your project may also need to listen on <code>0.0.0.0</code> instead of <code>127.0.0.1</code>. Undo these changes afterwards.</p>
 </details>
-<h2 id="what-zap-will-miss">What ZAP will miss<a class="headerlink" href="#what-zap-will-miss" title="Permanent link">&para;</a></h2>
+<h2 id="test-what-zap-will-miss">Test what ZAP will miss<a class="headerlink" href="#test-what-zap-will-miss" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Pages behind a login,</strong> unless you set up authentication.</li>
-<li><strong>Mistakes in business logic.</strong> For example, ZAP cannot know that one student should not see another student's grades.</li>
+<li><strong>Pages behind a login.</strong> ZAP does not see them unless you set up authentication.</li>
+<li><strong>Who may see what.</strong> ZAP cannot know that one student should not see another student's grades. This is <a class="term" href="../glossary/#broken-access-control">broken access control</a>.</li>
+<li><strong>Rules of your business.</strong> ZAP does not know that nobody should order minus three books.</li>
 </ul>
-<p>You must test those by hand.</p>
+<p>You can test the second one by hand. Make two test users, A and B. Log in as A, open something private, and copy its address. Then log in as B and open that address. What should happen, and what does happen?</p>
+<p>Found a problem? Look for its cause in your code, fix it, and <a href="../lab/fix/#test-it-again">retest</a>. Then search your project for the same pattern in other places.</p>
 
 
 
@@ -938,7 +1192,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../lab/report/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 7. Report and clean up">
+          <a href="../investigate/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Investigate more alerts">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -948,7 +1202,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                7. Report and clean up
+                Investigate more alerts
               </div>
             </div>
           </a>
@@ -1011,6 +1265,8 @@
     
       <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
       
+      
+        <script src="../assets/lab.js"></script>
       
     
   </body>

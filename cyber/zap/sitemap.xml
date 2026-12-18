@@ -10,6 +10,15 @@
         <loc>https://mrkazawa.github.io/cyber/zap/background/</loc>
       </url>
       <url>
+        <loc>https://mrkazawa.github.io/cyber/zap/glossary/</loc>
+      </url>
+      <url>
+        <loc>https://mrkazawa.github.io/cyber/zap/injection/</loc>
+      </url>
+      <url>
+        <loc>https://mrkazawa.github.io/cyber/zap/investigate/</loc>
+      </url>
+      <url>
         <loc>https://mrkazawa.github.io/cyber/zap/lab/active-scan/</loc>
       </url>
       <url>
@@ -34,9 +43,15 @@
         <loc>https://mrkazawa.github.io/cyber/zap/own-app/</loc>
       </url>
       <url>
+        <loc>https://mrkazawa.github.io/cyber/zap/scanners/</loc>
+      </url>
+      <url>
         <loc>https://mrkazawa.github.io/cyber/zap/setup/</loc>
       </url>
       <url>
         <loc>https://mrkazawa.github.io/cyber/zap/troubleshooting/</loc>
+      </url>
+      <url>
+        <loc>https://mrkazawa.github.io/cyber/zap/web-basics/</loc>
       </url>
 </urlset>
