@@ -1,369 +1,1066 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security Audit Lab with ZAP</title>
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  main section { scroll-margin-top: 1rem; }
-  main h2 { font-size: 1.5rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-  main h2 .n { font-family: var(--mono); color: var(--red); margin-right: 0.5rem; }
-  main p, main li { max-width: 46rem; }
-  ol.steps li { margin: 0.6rem 0; }
-  pre { position: relative; background: var(--ink); color: #f1f2f4; border-radius: 8px; padding: 0.85rem 4.8rem 0.85rem 1rem; font-family: var(--mono); font-size: 0.88rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.6rem 0; }
-  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
-  pre button { position: absolute; top: 0.5rem; right: 0.5rem; font: 600 0.78rem var(--font); background: #2f3440; color: #fff; border: 0; border-radius: 6px; padding: 0.35rem 0.65rem; cursor: pointer; }
-  pre button:hover { background: #454c5c; }
-  code { overflow-wrap: anywhere; }
-  figure { margin: 1rem 0 1.4rem; }
-  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-  figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; max-width: 46rem; }
-  .expect { border-left: 4px solid #1c7c3f; background: #fff; padding: 0.8rem 1rem; margin: 1.2rem 0; max-width: 46rem; }
-  .callout { max-width: 46rem; }
-  .expect > :first-child, .callout > :first-child { margin-top: 0; }
-  .expect > :last-child, .callout > :last-child { margin-bottom: 0; }
-  .scroll { overflow-x: auto; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 1rem; margin: 0.6rem 0; max-width: 46rem; }
-  summary { cursor: pointer; font-weight: 600; }
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./">Audit <span>Lab</span></a>
-  <nav>
-    <a href="#setup">Setup</a>
-    <a href="#scope">Lab</a>
-    <a href="#own">Your own app</a>
-    <a href="#assignment">Assignment</a>
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A one-hour lab: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="https://mrkazawa.github.io/cyber/zap/">
+      
+      
+      
+      
+      
+        <link rel="next" href="./background/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Overview - Security Audit Lab with ZAP</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="./assets/lab.css">
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="" title="Security Audit Lab with ZAP" class="md-header__button md-logo" aria-label="Security Audit Lab with ZAP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4 9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5 5 5 0 0 0-5 5 5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Security Audit Lab with ZAP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
-</div></header>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
 
-<main class="wrap">
-  <h1>Security audit lab with ZAP</h1>
-  <p class="lede">Audit a deliberately vulnerable web shop on your own laptop. You will set a scope, scan, prove one finding by hand, rate it, fix it, and test it again.</p>
 
-  <p><strong>You need:</strong> a laptop with about 8 GB of memory and 6 GB of free disk space, Docker, and a browser. The lab takes about one hour. Do the <a href="#setup">setup</a> before class, because it downloads about 1.2 GB.</p>
 
-  <div class="scroll"><table>
-    <tr><th>Part</th><th>What you do</th><th>Time</th></tr>
-    <tr><td><a href="#background">1. Background</a></td><td>What an audit is, and what a scanner can and cannot do</td><td>10 min</td></tr>
-    <tr><td><a href="#setup">2. Setup</a></td><td>Start the shop and ZAP</td><td>5 min, plus the download</td></tr>
-    <tr><td><a href="#scope">3. Scope</a></td><td>Tell ZAP what it may touch</td><td>5 min</td></tr>
-    <tr><td><a href="#crawl">4. Crawl</a></td><td>Map the shop and read the first alerts</td><td>10 min</td></tr>
-    <tr><td><a href="#attack">5. Active scan</a></td><td>Send test attacks</td><td>5 min</td></tr>
-    <tr><td><a href="#verify">6. Verify</a></td><td>Prove a finding, and dismiss one</td><td>10 min</td></tr>
-    <tr><td><a href="#write">7. Rate and write</a></td><td>Turn an alert into an audit finding</td><td>5 min</td></tr>
-    <tr><td><a href="#fix">8. Fix and retest</a></td><td>Patch one line and test again</td><td>5 min</td></tr>
-    <tr><td><a href="#report">9. Report and clean up</a></td><td>Save the ZAP report, stop the lab</td><td>5 min</td></tr>
-  </table></div>
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="" title="Security Audit Lab with ZAP" class="md-nav__button md-logo" aria-label="Security Audit Lab with ZAP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4 9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5 5 5 0 0 0-5 5 5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></svg>
 
-  <div class="callout">
-    <p><strong>Only scan systems you own, or have written permission to test.</strong> An active scan sends real attacks. Doing that to someone else's website, including the university's, can be a crime (in Indonesia, see Article 30 of UU ITE), even if nothing breaks. Everything in this lab stays on your laptop.</p>
-  </div>
+    </a>
+    Security Audit Lab with ZAP
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
 
-  <section id="background">
-  <h2><span class="n">1</span>Background</h2>
-  <p>A <strong>security audit</strong> compares a system with an agreed set of rules and reports the gaps, with evidence. The rules are called <em>criteria</em>. They might be a company policy, ISO 27001, or the OWASP Top 10, a well-known list of web application risks.</p>
-  <p>Scanning is one step of an audit, and it is not the same as the audit:</p>
-  <div class="scroll"><table>
-    <tr><th>Activity</th><th>Question it answers</th></tr>
-    <tr><td>Vulnerability scan</td><td>What might be wrong? A tool checks for known problems automatically.</td></tr>
-    <tr><td>Penetration test</td><td>How far could an attacker get? A person exploits the weaknesses.</td></tr>
-    <tr><td>Security audit</td><td>Does this system meet the rules? A person collects evidence and reports the gaps.</td></tr>
-  </table></div>
+    
+  </span>
+  
+  
 
-  <h3>The audit process you will follow</h3>
-  <ol class="steps">
-    <li><strong>Scope:</strong> agree what may be tested, and get permission.</li>
-    <li><strong>Criteria:</strong> choose the rules. Here, the OWASP Top 10.</li>
-    <li><strong>Scan:</strong> let a tool find possible problems.</li>
-    <li><strong>Verify:</strong> check by hand which ones are real.</li>
-    <li><strong>Rate:</strong> decide how serious each one is.</li>
-    <li><strong>Recommend:</strong> say how to fix it.</li>
-    <li><strong>Retest:</strong> check that the fix works.</li>
-  </ol>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
 
-  <h3>The two applications</h3>
-  <p><strong>ZAP</strong> is a free, open-source scanner for web applications. It works in two ways:</p>
-  <ul>
-    <li><strong>Passive scan:</strong> ZAP reads the normal traffic and looks for problems, such as missing security headers. It sends nothing harmful.</li>
-    <li><strong>Active scan:</strong> ZAP sends attack strings to every input it found and watches how the application reacts.</li>
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you need
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The plan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Before class
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Before class
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Background
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up the lab
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The lab
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  The lab
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/scope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Set the scope
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/crawl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Crawl the shop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/active-scan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Run an active scan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Verify the findings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/write/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Rate and write
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/fix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Fix and retest
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./lab/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Report and clean up
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  After the lab
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  After the lab
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./own-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scan your own application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assignment
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fix problems
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
-  <p><strong>OWASP Juice Shop</strong> is a web shop that is insecure on purpose, made for training. It is the system you audit.</p>
-  </section>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
 
-  <section id="setup">
-  <h2><span class="n">2</span>Setup</h2>
-  <ol class="steps">
-    <li>Install <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener">Docker Desktop</a> (Windows or Mac) or Docker Engine with the Compose plugin (Linux). Open it and wait until it says it is running.</li>
-    <li>Make a new folder named <code>zap-lab</code> and save this file in it:
-      <p><a class="btn" href="files/compose.yml" download="compose.yml">Download compose.yml</a></p>
-      The name must be exactly <code>compose.yml</code>, not <code>compose.yml.txt</code>.</li>
-    <li>Open a terminal in that folder. On Windows 11, right-click inside the folder and choose <strong>Open in Terminal</strong>.</li>
-    <li>Download the two applications. This is the slow step, so do it before class:
-      <pre><code>docker compose pull</code></pre></li>
-    <li>Start them:
-      <pre><code>docker compose up -d</code></pre></li>
-    <li>Wait about 15 seconds, then open both addresses:
-      <ul>
-        <li>The shop: <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a></li>
-        <li>ZAP: <a href="http://localhost:8080/zap" target="_blank" rel="noopener">http://localhost:8080/zap</a></li>
-      </ul>
-      ZAP is a desktop program shown inside your browser. Its window takes about 30 seconds to appear.</li>
-    <li>ZAP asks if you want to persist the session. Choose <strong>No, I do not want to persist this session at this moment in time</strong>, then click <strong>Start</strong>.
-      <figure><img src="img/start.jpg" width="750" height="562" alt="ZAP start window asking whether to persist the session"></figure></li>
-    <li>A <strong>Manage Add-ons</strong> window opens. Close it with the <strong>X</strong> at its top right. You do not need updates for this lab.</li>
-    <li>Maximise the ZAP window with the square button at its top right.</li>
-  </ol>
-  <figure><img src="img/main.jpg" width="1280" height="719" alt="ZAP main window, with the Sites tree at the left, requests at the right and tabs at the bottom">
-  <figcaption>The ZAP window. Left: the sites ZAP knows. Right: details of a request. Bottom: results, such as Alerts.</figcaption></figure>
 
-  <div class="callout">
-    <p><strong>The shop has two addresses.</strong> In your own browser it is <code>http://localhost:3000</code>. Inside ZAP it is <code>http://juice-shop:3000</code>, because ZAP runs in its own container, where <code>localhost</code> means ZAP itself.</p>
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What you need
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The plan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="security-audit-lab-with-zap">Security audit lab with ZAP<a class="headerlink" href="#security-audit-lab-with-zap" title="Permanent link">&para;</a></h1>
+<p>Audit a deliberately vulnerable web shop on your own laptop. You will set a scope, scan, prove one finding by hand, rate it, fix it, and test it again.</p>
+<p><a class="md-button md-button--primary" href="setup/">Set up the lab</a>
+<a class="md-button" href="lab/scope/">Start with step 1</a></p>
+<div class="admonition danger">
+<p class="admonition-title">Only scan systems you own, or have written permission to test</p>
+<p>An active scan sends real attacks. Doing that to someone else's website, including the university's, can be a crime (in Indonesia, see Article 30 of UU ITE), even if nothing breaks. Everything in this lab stays on your laptop.</p>
+</div>
+<h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A laptop with about 8 GB of memory and 6 GB of free disk space</li>
+<li>Docker</li>
+<li>A browser</li>
+</ul>
+<p>Do the <a href="setup/">setup</a> before class, because it downloads about 1.2 GB.</p>
+<h2 id="the-plan">The plan<a class="headerlink" href="#the-plan" title="Permanent link">&para;</a></h2>
+<p>The whole lab takes about one hour.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="background/">Background</a></td>
+<td>Learn what an audit is, and what a scanner can and cannot do</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="setup/">Set up the lab</a></td>
+<td>Start the shop and ZAP</td>
+<td>5 min, plus the download</td>
+</tr>
+<tr>
+<td><a href="lab/scope/">1. Set the scope</a></td>
+<td>Tell ZAP what it may touch</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="lab/crawl/">2. Crawl the shop</a></td>
+<td>Map the shop and read the first alerts</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="lab/active-scan/">3. Run an active scan</a></td>
+<td>Send test attacks</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="lab/verify/">4. Verify the findings</a></td>
+<td>Prove one finding, and dismiss another</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td><a href="lab/write/">5. Rate and write</a></td>
+<td>Turn an alert into an audit finding</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="lab/fix/">6. Fix and retest</a></td>
+<td>Patch one line and test again</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td><a href="lab/report/">7. Report and clean up</a></td>
+<td>Save the ZAP report, stop the lab</td>
+<td>5 min</td>
+</tr>
+</tbody>
+</table>
+<p>Afterwards, <a href="own-app/">scan your own application</a> and do the <a href="assignment/">assignment</a>. If you get stuck, see <a href="troubleshooting/">Fix problems</a>.</p>
+<p>Tested with ZAP 2.17.1, OWASP Juice Shop 20.5.0 and Docker Desktop on Windows 11, December 2026.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="./background/" class="md-footer__link md-footer__link--next" aria-label="Next: Background">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Background
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      For authorised, educational use only. Scan only systems you own or have written permission to test.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
   </div>
-
-  <h3>If something goes wrong</h3>
-  <details><summary>"Cannot connect to the Docker daemon", or a similar message</summary><p>Docker is not running. Open Docker Desktop, wait until it is ready, and run the command again.</p></details>
-  <details><summary>"no configuration file provided"</summary><p>The terminal is in the wrong folder, or the file has the wrong name. Run <code>dir</code> (Windows) or <code>ls</code> (Mac, Linux). You should see <code>compose.yml</code>.</p></details>
-  <details><summary>"port is already allocated"</summary><p>Another program uses port 3000 or 8080. Close it, or change the port in <code>compose.yml</code>. For example, change <code>127.0.0.1:3000:3000</code> to <code>127.0.0.1:3001:3000</code>, run <code>docker compose up -d</code> again, and open <code>http://localhost:3001</code>. Inside ZAP the address does not change.</p></details>
-  <details><summary>The ZAP page is blank or stuck</summary><p>Wait 30 seconds and reload the page. If that does not help, run <code>docker compose restart zap</code>. You will start with an empty ZAP.</p></details>
-  <details><summary>I want to start again from zero</summary><p>Run <code>docker compose down</code>, then <code>docker compose up -d</code>. This deletes your ZAP results and any change you made to the shop.</p></details>
-  </section>
-
-  <section id="scope">
-  <h2><span class="n">3</span>Set the scope</h2>
-  <p>An auditor agrees the scope before touching anything. In ZAP you write it down as a pattern, and Protected Mode enforces it.</p>
-  <ol class="steps">
-    <li>In the tree on the left, double-click <strong>Default Context</strong>. The <strong>Session Properties</strong> window opens.</li>
-    <li>On its left side, click <strong>1: Include in Context</strong>.</li>
-    <li>Click <strong>Add…</strong>, type this pattern, and click <strong>Add</strong>. The <code>.*</code> at the end means "and everything below it".
-      <pre><code>http://juice-shop:3000.*</code></pre>
-      <figure><img src="img/scope.jpg" width="610" height="516" alt="Session Properties window with the pattern http://juice-shop:3000.* in the list"></figure></li>
-    <li>Click <strong>OK</strong>.</li>
-    <li>At the top left, change <strong>Standard Mode</strong> to <strong>Protected Mode</strong>. ZAP now refuses to attack anything outside your scope.</li>
-  </ol>
-
-  <h3>Check that the protection works</h3>
-  <ol class="steps">
-    <li>Open <strong>Tools → AJAX Spider…</strong></li>
-    <li>In <strong>Starting Point</strong>, type an address that is not in your scope. This one is your own laptop:
-      <pre><code>http://host.docker.internal:3000</code></pre></li>
-    <li>Click <strong>Start Scan</strong>.</li>
-  </ol>
-  <div class="expect"><p><strong>You should see:</strong> "The starting point is not allowed in 'Protected' mode." Click <strong>OK</strong>, then <strong>Cancel</strong>.</p></div>
-  <figure><img src="img/refused.jpg" width="662" height="491" alt="ZAP refuses to start because the starting point is not allowed in Protected mode"></figure>
-  </section>
-
-  <section id="crawl">
-  <h2><span class="n">4</span>Crawl the shop</h2>
-  <p>ZAP can only test pages it knows about. The AJAX Spider opens the shop in a hidden browser and clicks around to find them. Juice Shop builds its pages with JavaScript, so a spider that only follows links would miss most of it.</p>
-  <ol class="steps">
-    <li>Open <strong>Tools → AJAX Spider…</strong></li>
-    <li>Set <strong>Starting Point</strong> to:
-      <pre><code>http://juice-shop:3000</code></pre></li>
-    <li>Tick <strong>Show Advanced Options</strong>. An <strong>Options</strong> tab appears.</li>
-    <li>In <strong>Options</strong>, set <strong>Maximum Duration</strong> to <code>2</code>. The default is 60 minutes.
-      <figure><img src="img/spideropt.jpg" width="662" height="491" alt="AJAX Spider options with Maximum Duration set to 2"></figure></li>
-    <li>Click <strong>Start Scan</strong> and wait one to two minutes. The list can stay empty for the first 15 seconds. The crawl is finished when the red spider count at the bottom right goes back to 0.</li>
-    <li>Click the <strong>Alerts</strong> tab.</li>
-  </ol>
-  <div class="expect">
-    <p><strong>You should see:</strong> about 8 alerts, with none rated High. Your numbers may differ a little.</p>
-  </div>
-  <figure><img src="img/passive.jpg" width="1280" height="289" alt="Alerts tab listing eight passive alerts">
-  <figcaption>So far ZAP has only watched normal traffic. These are passive scan results.</figcaption></figure>
-
-  <h3>How to read an alert</h3>
-  <p>Open <strong>Content Security Policy (CSP) Header Not Set</strong> with the small arrow and click the line below it. Look at two values:</p>
-  <ul>
-    <li><strong>Risk:</strong> how bad it would be. A red flag is High, orange is Medium, yellow is Low, and blue is Informational.</li>
-    <li><strong>Confidence:</strong> how sure ZAP is.</li>
-  </ul>
-  <p>They are separate. An alert can be High risk with Low confidence, and you will meet one soon.</p>
-  </section>
-
-  <section id="attack">
-  <h2><span class="n">5</span>Run an active scan</h2>
-  <p>In the tree, open <strong>Sites → http://juice-shop:3000 → rest → products</strong>. The entry <code>GET:search(q)</code> is the product search, and <code>q</code> is text that the user types. Places that accept input are where attacks enter, so you will scan the <code>rest</code> folder.</p>
-  <ol class="steps">
-    <li>Open <strong>Tools → Active Scan…</strong></li>
-    <li>Click <strong>Select…</strong>, open <strong>Sites</strong> and <strong>http://juice-shop:3000</strong> with the arrows, click <strong>rest</strong>, then click <strong>Select</strong>.
-      <figure><img src="img/node.jpg" width="662" height="491" alt="Select Node window showing the folders of the shop, including rest"></figure></li>
-    <li>Check that <strong>Starting Point</strong> says <code>http://juice-shop:3000/rest</code> and that <strong>Recurse</strong> is ticked.
-      <figure><img src="img/active.jpg" width="662" height="491" alt="Active Scan window with starting point http://juice-shop:3000/rest"></figure></li>
-    <li>Click <strong>Start Scan</strong>.</li>
-  </ol>
-  <div class="expect">
-    <p><strong>You should see:</strong> the bar jumps to about 35% and then stays there for almost a minute. This is normal: one test opens real browsers and is slow. The whole scan takes a little over a minute and sends about 670 requests.</p>
-    <p>The Alerts tab now has a new one with a red flag: <strong>SQL Injection</strong>.</p>
-  </div>
-  <figure><img src="img/progress.jpg" width="1280" height="289" alt="Active scan at 35 percent with one new alert"></figure>
-  </section>
-
-  <section id="verify">
-  <h2><span class="n">6</span>Verify the findings</h2>
-  <p>A scanner gives you suspicions. An auditor reports facts, so now you check.</p>
-
-  <h3>Finding A: SQL Injection</h3>
-  <ol class="steps">
-    <li>In <strong>Alerts</strong>, open <strong>SQL Injection</strong> and click the line below it.</li>
-    <li>Read the details. Risk is High, but Confidence is <strong>Low</strong>. The evidence is only <code>HTTP/1.1 500 Internal Server Error</code>, and a server can fail for many reasons.</li>
-    <li>Look at the <strong>Response</strong> panel at the top right. The shop leaks its own database query, with ZAP's text <code>'(</code> inside it.
-      <figure><img src="img/sqli.jpg" width="1280" height="719" alt="SQL Injection alert, with the response showing the SQLite error and the full SQL query">
-      <figcaption>The line starting with <code>"sql"</code> is strong evidence: the user's text became part of the SQL command.</figcaption></figure></li>
-    <li>Repeat it without ZAP. Open these three addresses in your own browser:
-      <div class="scroll"><table>
-        <tr><th>Address</th><th>Result</th></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple" target="_blank" rel="noopener"><code>…/search?q=apple</code></a></td><td>A list of apple products. This is normal.</td></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple%27" target="_blank" rel="noopener"><code>…/search?q=apple'</code></a></td><td>Error 500: <code>SQLITE_ERROR … syntax error</code></td></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple%27%27" target="_blank" rel="noopener"><code>…/search?q=apple''</code></a></td><td>No error, and an empty list.</td></tr>
-      </table></div></li>
-  </ol>
-  <figure><img src="img/error.jpg" width="1100" height="300" alt="Browser showing a 500 SQLITE_ERROR syntax error from Juice Shop"></figure>
-  <p><strong>Why this proves it:</strong> in SQL, a single quote ends a piece of text. One quote breaks the query. Two quotes mean "a normal quote character", so the query works again. The database is reading the user's input as code.</p>
-  <div class="expect"><p><strong>Verdict: confirmed.</strong> You have enough evidence, so stop here. An auditor proves that the problem exists and does not need to copy the customer table.</p></div>
-
-  <h3>Finding B: Missing Anti-clickjacking Header</h3>
-  <p>Clickjacking hides your page inside another website to trick people into clicking. The <code>X-Frame-Options</code> header prevents it, and ZAP says it is missing.</p>
-  <ol class="steps">
-    <li>Open the alert and look at its URL. It is not a page. It is <code>/socket.io/</code>, a background connection whose whole answer is the word <code>ok</code>.
-      <figure><img src="img/clickjack.jpg" width="1280" height="719" alt="Missing Anti-clickjacking Header alert on a socket.io address whose response is the word ok"></figure></li>
-    <li>Check the real page. In your terminal, run:
-      <p class="muted">Windows</p>
-      <pre><code>curl.exe -I http://localhost:3000</code></pre>
-      <p class="muted">Mac and Linux</p>
-      <pre><code>curl -I http://localhost:3000</code></pre></li>
-    <li>Find the line <code>X-Frame-Options: SAMEORIGIN</code>. The page that people see is protected.</li>
-  </ol>
-  <div class="expect"><p><strong>Verdict: not reported as a problem.</strong> ZAP is right that the header is missing there, but nobody can click on the word "ok". Write down why you dismissed it, so that someone else can check your decision.</p></div>
-  <p><strong>Try it yourself:</strong> the same <code>curl</code> output also tells you whether the <em>Content Security Policy</em> alert is real. Is there a <code>Content-Security-Policy</code> line?</p>
-  </section>
-
-  <section id="write">
-  <h2><span class="n">7</span>Rate it and write it down</h2>
-  <p>ZAP's "High" is a general label for this type of problem. Rate the finding for this system with CVSS v4.0, using the <a href="https://nvd.nist.gov/vuln-metrics/cvss/v4-calculator" target="_blank" rel="noopener">NIST calculator</a> or the <a href="https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N" target="_blank" rel="noopener">FIRST calculator with this example filled in</a>.</p>
-  <div class="scroll"><table>
-    <tr><th>Metric</th><th>Value</th><th>Reason</th></tr>
-    <tr><td>Attack Vector</td><td>Network</td><td>The search is reached over the web</td></tr>
-    <tr><td>Attack Complexity, Attack Requirements</td><td>Low, None</td><td>It works every time, with no special conditions</td></tr>
-    <tr><td>Privileges, User Interaction</td><td>None, None</td><td>No login, and no victim needs to click</td></tr>
-    <tr><td>Confidentiality</td><td>High</td><td>The query can be changed, so other tables could be read. This is a judgement: we did not read them.</td></tr>
-    <tr><td>Integrity, Availability</td><td>None, None</td><td>We have no evidence of changing data or stopping the shop</td></tr>
-    <tr><td>Subsequent systems</td><td>None</td><td>No other system is connected</td></tr>
-  </table></div>
-  <p><strong>Score: 8.7, High.</strong> You may choose different values if you can defend them. The reasons matter more than the number.</p>
-
-  <h3>The finding, in audit format</h3>
-  <div class="scroll"><table>
-    <tr><th>Part</th><th>Example</th></tr>
-    <tr><td><strong>Title</strong></td><td>SQL injection in the product search</td></tr>
-    <tr><td><strong>Condition</strong><br><span class="muted">What is wrong?</span></td><td>The <code>q</code> parameter of <code>/rest/products/search</code> is placed directly into an SQL query. Evidence: <code>apple'</code> gives a 500 SQLite syntax error, and <code>apple''</code> does not (screenshots).</td></tr>
-    <tr><td><strong>Criteria</strong><br><span class="muted">What should it be?</span></td><td>OWASP Top 10:2025, A05 Injection. User input must be kept separate from commands.</td></tr>
-    <tr><td><strong>Cause</strong><br><span class="muted">Why did it happen?</span></td><td>The query is built by joining text instead of using parameters.</td></tr>
-    <tr><td><strong>Effect</strong><br><span class="muted">So what?</span></td><td>Anyone on the internet could read data from the database without logging in, possibly including customer accounts. CVSS v4.0: 8.7 (High).</td></tr>
-    <tr><td><strong>Recommendation</strong><br><span class="muted">What to do?</span></td><td>Use parameterised queries here, and check the other queries for the same mistake. Show a general error message instead of database details.</td></tr>
-  </table></div>
-  </section>
-
-  <section id="fix">
-  <h2><span class="n">8</span>Fix it and retest</h2>
-  <p>Your copy of the shop is yours to change, so you can test your own recommendation.</p>
-  <ol class="steps">
-    <li>Copy the search code out of the container, into your <code>zap-lab</code> folder:
-      <pre><code>docker compose cp juice-shop:/juice-shop/build/routes/search.js .</code></pre></li>
-    <li>Open <code>search.js</code> in a text editor and search for <code>SELECT * FROM Products</code>. The start of that line is:
-      <pre data-nocopy><code>models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)</code></pre>
-      This is the cause: <code>${criteria}</code> puts the user's text straight into the query.</li>
-    <li>Replace the whole line with this one:
-      <pre><code>models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE :term OR description LIKE :term) AND deletedAt IS NULL) ORDER BY name`, { replacements: { term: `%${criteria}%` } })</code></pre>
-      The query now has a placeholder, <code>:term</code>. The database library fills it in and makes sure it is treated as text. Do not change the next line, which starts with <code>.then</code>.</li>
-    <li>Save the file, copy it back, and restart the shop:
-      <pre><code>docker compose cp search.js juice-shop:/juice-shop/build/routes/search.js</code></pre>
-      <pre><code>docker compose restart juice-shop</code></pre></li>
-    <li>Wait a few seconds and open the three addresses again:
-      <div class="scroll"><table>
-        <tr><th>Address</th><th>Before</th><th>After the fix</th></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple" target="_blank" rel="noopener"><code>q=apple</code></a></td><td>Products</td><td>The same products, so the search still works</td></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple%27" target="_blank" rel="noopener"><code>q=apple'</code></a></td><td>Error 500</td><td>Empty list, no error</td></tr>
-        <tr><td><a href="http://localhost:3000/rest/products/search?q=apple%27%27" target="_blank" rel="noopener"><code>q=apple''</code></a></td><td>Empty list</td><td>Empty list</td></tr>
-      </table></div></li>
-  </ol>
-  <p>Always test the normal case too. A fix that breaks the search is not a fix.</p>
-  <details><summary>The shop does not start after my change</summary><p>There is probably a typing mistake in <code>search.js</code>. Run <code>docker compose logs juice-shop</code> to see the error. To get the original shop back without losing your ZAP results, run <code>docker compose up -d --force-recreate --no-deps juice-shop</code>.</p></details>
-  <details><summary>Optional: retest with ZAP</summary><p>Run <strong>Tools → Active Scan…</strong> again on <code>rest</code>. ZAP keeps the old SQL Injection alert in the list, because it records what it found earlier. In our test, the second scan raised no new SQL Injection alert. It did add some blue, informational <strong>User Agent Fuzzer</strong> entries, which are not vulnerabilities.</p></details>
-  </section>
-
-  <section id="report">
-  <h2><span class="n">9</span>Save the report and clean up</h2>
-  <ol class="steps">
-    <li>In ZAP, open <strong>Report → Generate Report …</strong></li>
-    <li>Change <strong>Report Name</strong> to <code>zap-report.html</code>, untick <strong>Display Report</strong>, and leave the rest as it is. Click <strong>Generate Report</strong>.
-      <figure><img src="img/report.jpg" width="568" height="492" alt="Generate Report window with the name zap-report.html and Display Report unticked"></figure></li>
-    <li>The report is inside the container. Copy it, and the folder with its styles, to your <code>zap-lab</code> folder:
-      <pre><code>docker compose cp zap:/home/zap/zap-report.html .</code></pre>
-      <pre><code>docker compose cp zap:/home/zap/zap-report .</code></pre></li>
-    <li>Open <code>zap-report.html</code> in your browser.</li>
-    <li>When you have the report and your screenshots, stop the lab:
-      <pre><code>docker compose down</code></pre></li>
-  </ol>
-  <div class="callout"><p><strong><code>docker compose down</code> deletes your ZAP results.</strong> Copy the report first. Next time you start the lab, the shop is vulnerable again.</p></div>
-  <p>The ZAP report is an attachment, not your audit report. It lists everything the tool suspected. Your audit report contains what you verified.</p>
-  <details><summary>Free the disk space after the course</summary><p>This removes both applications. You would have to download them again.</p><pre><code>docker compose down --rmi all</code></pre></details>
-  </section>
-
-  <section id="own">
-  <h2>Scan your own application</h2>
-  <p>You can use the same steps on a web project of your own that runs on your laptop.</p>
-  <ol class="steps">
-    <li>Use a test copy with made-up data, and make a backup. An active scan submits forms, so it can create junk records or delete data.</li>
-    <li>Start your project and note its port, for example 5000.</li>
-    <li>In ZAP, use <code>host.docker.internal</code> instead of <code>localhost</code>. With port 5000, the address is <code>http://host.docker.internal:5000</code>.</li>
-    <li>Repeat parts 3 to 9. In the scope, use <code>http://host.docker.internal:5000.*</code></li>
-  </ol>
-  <details><summary>ZAP cannot reach my project</summary><p>Some frameworks only accept requests for <code>localhost</code>. Allow the name <code>host.docker.internal</code> in your development settings: <code>ALLOWED_HOSTS</code> in Django, or <code>server.allowedHosts</code> in Vite. On Linux, your project may also need to listen on <code>0.0.0.0</code> instead of <code>127.0.0.1</code>. Undo these changes afterwards.</p></details>
-  <p><strong>What ZAP will miss:</strong> pages behind a login, unless you set up authentication, and mistakes in business logic. For example, it cannot know that one student should not see another student's grades. You must test those by hand.</p>
-  </section>
-
-  <section id="assignment">
-  <h2>Assignment</h2>
-  <p>Submit a short audit report about Juice Shop or your own application. Do not audit anything else.</p>
-  <ol class="steps">
-    <li><strong>Scope and permission:</strong> what you tested, when, with which tool version, and who owns it.</li>
-    <li><strong>Three verified findings</strong> in the format from part 7, each with a screenshot of your own check, not only of ZAP. If you use Juice Shop, only one of them may be the SQL injection from this lab.</li>
-    <li><strong>One alert you dismissed,</strong> and why.</li>
-    <li><strong>A CVSS v4.0 score</strong> for each finding, with the vector and your reasons.</li>
-    <li><strong>The order</strong> in which you would fix them.</li>
-    <li>The ZAP report as an attachment.</li>
-  </ol>
-  <p>Copy this for each finding:</p>
-  <pre><code>Title:
-Condition (what is wrong, and where):
-Evidence (steps to repeat it, screenshot):
-Criteria (which rule it breaks):
-Cause:
-Effect:
-CVSS v4.0 score and vector:
-Recommendation:
-How to retest:</code></pre>
-  <p>To practise CVSS rating first, try <a href="../cvss/">Patch or Panic?</a></p>
-  </section>
-</main>
-
-<footer class="foot"><div class="wrap">Tested with ZAP 2.17.1, OWASP Juice Shop 20.5.0 and Docker Desktop on Windows 11, December 2026. ZAP and OWASP Juice Shop are open-source projects of their own teams.</div></footer>
-
-<script>
-document.querySelectorAll('pre:not([data-nocopy])').forEach(function (pre) {
-  var b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = 'Copy';
-  b.onclick = function () {
-    navigator.clipboard.writeText(pre.querySelector('code').textContent).then(
-      function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); },
-      function () { b.textContent = 'Select it'; });
-  };
-  pre.appendChild(b);
-});
-</script>
-</body>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+    
+  </body>
 </html>

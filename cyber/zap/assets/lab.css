@@ -1,0 +1,2 @@
+/* Wrap long code lines, so that nothing is hidden. */
+.md-typeset pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }

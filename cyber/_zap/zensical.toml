@@ -1,0 +1,73 @@
+# To build: see README.md.
+[project]
+site_name = "Security Audit Lab with ZAP"
+site_description = "A one-hour lab: audit a vulnerable web shop on your own laptop with ZAP, from scope to retest."
+site_author = "Yustus Eko Oktian"
+site_url = "https://mrkazawa.github.io/cyber/zap/"
+copyright = "For authorised, educational use only. Scan only systems you own or have written permission to test."
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Before class" = [
+    { "Background" = "background.md" },
+    { "Set up the lab" = "setup.md" },
+  ] },
+  { "The lab" = [
+    { "1. Set the scope" = "lab/scope.md" },
+    { "2. Crawl the shop" = "lab/crawl.md" },
+    { "3. Run an active scan" = "lab/active-scan.md" },
+    { "4. Verify the findings" = "lab/verify.md" },
+    { "5. Rate and write" = "lab/write.md" },
+    { "6. Fix and retest" = "lab/fix.md" },
+    { "7. Report and clean up" = "lab/report.md" },
+  ] },
+  { "After the lab" = [
+    { "Scan your own application" = "own-app.md" },
+    { "Assignment" = "assignment.md" },
+  ] },
+  { "Fix problems" = "troubleshooting.md" },
+]
+
+extra_css = ["assets/lab.css"]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "material/shield-search"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+toggle.icon = "lucide/moon"
+toggle.name = "Dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+toggle.icon = "lucide/sun"
+toggle.name = "Light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc = { permalink = true }
+"pymdownx.details" = {}
+"pymdownx.highlight" = {}
+"pymdownx.inlinehilite" = {}
+"pymdownx.superfences" = {}
+"pymdownx.tabbed" = { alternate_style = true }
