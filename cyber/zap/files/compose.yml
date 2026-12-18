@@ -1,0 +1,28 @@
+# ZAP lab: one vulnerable shop (the target) and one scanner (ZAP).
+# Start:  docker compose up -d
+# Stop:   docker compose down
+#
+# 127.0.0.1 keeps both apps reachable from your own laptop only.
+# Do not remove it: Juice Shop is insecure on purpose.
+name: zap-lab
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v20.5.0
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:2.17.1
+    command: zap-webswing.sh
+    # Limits, so that a scan cannot slow your whole laptop down.
+    cpus: 2
+    mem_limit: 3g
+    shm_size: 512mb
+    ports:
+      - "127.0.0.1:8080:8080"
+    # Lets ZAP reach an app that runs on your laptop (Part 9 of the lab).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - juice-shop
