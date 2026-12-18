@@ -4,16 +4,18 @@
 #
 # 127.0.0.1 keeps both apps reachable from your own laptop only.
 # Do not remove it: Juice Shop is insecure on purpose.
+#
+# The versions and sha256 codes are fixed, so that everyone runs the same programs.
 name: zap-lab
 
 services:
   juice-shop:
-    image: bkimminich/juice-shop:v20.5.0
+    image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
     ports:
       - "127.0.0.1:3000:3000"
 
   zap:
-    image: ghcr.io/zaproxy/zaproxy:2.17.1
+    image: ghcr.io/zaproxy/zaproxy:2.17.1@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
     command: zap-webswing.sh
     # Limits, so that a scan cannot slow your whole laptop down.
     cpus: 2

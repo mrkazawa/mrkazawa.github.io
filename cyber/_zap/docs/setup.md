@@ -39,7 +39,7 @@ This downloads about 1.2 GB, so use a good connection.
 Never run a file from the internet without looking inside. Find these lines in `compose.yml`:
 
 - `services:` lists the two programs, `juice-shop` and `zap`.
-- `image:` is which program to run, with an exact version. Your results will then match this guide.
+- `image:` is which program to run. The version and the `sha256` code after it are fixed. The code is like a fingerprint: if the program were different in any way, Docker would refuse it. So everyone runs exactly the same programs.
 - `ports:` connects a [port](glossary.md#localhost-and-port){ .term } on your laptop to the container. The `127.0.0.1` in front means "only from this laptop".
 
 !!! question "Think first"
